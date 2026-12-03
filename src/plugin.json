@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "id": "custom.lang.ko-kr",
+  "version": "0.2.12",
+  "name": {
+    "en-US": "Korean Language Pack (v0.2.12 Complete)",
+    "zh-CN": "韩语语言包 (v0.2.12 完整版)",
+    "ko-KR": "한국어 언어팩 (v0.2.12 완전판)"
+  },
+  "description": {
+    "en-US": "Complete 100% Korean localization for official Reims-Go v0.2.12, including all 8 built-in plugins, CLI, tray, and install guide",
+    "zh-CN": "适用于官方 Reims-Go v0.2.12 的 100% 完整韩语本地化，涵盖全部 8 个内置插件、命令行、托盘与安装引导",
+    "ko-KR": "공식 Reims-Go v0.2.12 전체 1,609개 키와 기본 제공 플러그인 8종, CLI, 시스템 트레이, 설치 안내를 100% 한국어로 제공합니다"
+  },
+  "publisher": "reims-ko-custom",
+  "license": "Apache-2.0",
+  "engines": {
+    "reims-go": ">=0.2.12",
+    "pluginApi": "^1.0.0"
+  },
+  "contributes": {
+    "locales": [
+      {
+        "locale": "ko-KR",
+        "label": "한국어 (Korean)",
+        "fallback": "en-US",
+        "files": {
+          "core": "locales/core.json",
+          "vm": "locales/vm.json",
+          "wizard": "locales/wizard.json",
+          "settings": "locales/settings.json",
+          "plugins": "locales/plugins.json",
+          "native": "locales/native.json",
+          "macosGlossary": "locales/macos-glossary.json"
+        },
+        "pluginOverrides": {
+          "builtin.bridge.clipboard": {
+            "manifest": {
+              "name": "클립보드 동기화",
+              "description": "Windows와 macOS 간에 복사한 텍스트와 스크린샷을 동기화합니다.",
+              "fields": {
+                "settings.title": "클립보드 동기화",
+                "setting.enabled.title": "클립보드 동기화 사용",
+                "setting.direction.title": "동기화 방향",
+                "setting.sync_images.title": "클립보드 이미지 동기화",
+                "setting.max_image_mb.title": "최대 이미지 크기 (MB)"
+              }
+            }
+          },
+          "builtin.bridge.guest-tools": {
+            "manifest": {
+              "name": "Guest Tools 전송",
+              "description": "호스트와 게스트를 연결해 폴더 공유와 잠자기 방지를 지원합니다."
+            }
+          },
+          "builtin.computer-use": {
+            "manifest": {
+              "name": "가상 머신 상호작용",
+              "description": "호스트 콘솔을 통해 가상 머신 화면, 마우스, 키보드 접근을 순차적으로 제어합니다."
+            }
+          },
+          "builtin.downloader.parallel": {
+            "manifest": {
+              "name": "병렬 다운로드 가속기",
+              "description": "여러 HTTP 범위 요청을 동시에 보내 macOS 설치 이미지와 포터블 런타임을 더 빠르게 내려받습니다. Go로 작성된 내장 기능이며 기본적으로 프록시 없이 직접 연결하고 별도의 창을 열지 않습니다.",
+              "fields": {
+                "settings.title": "병렬 다운로드 가속기",
+                "setting.proxy_mode.title": "네트워크 연결 방식",
+                "setting.proxy_mode.description": "직접 연결은 프록시를 우회해 Apple CDN 최대 속도를 사용하며, 자동 모드는 Apple CDN만 직접 연결하고 나머지는 시스템 프록시를 사용합니다.",
+                "setting.connections.title": "동시 연결 수",
+                "setting.connections.description": "동시에 사용하는 독립 HTTP 범위 요청 연결 수입니다.",
+                "setting.stall_timeout_sec.title": "연결당 지연 시간 제한 (초)",
+                "setting.stall_timeout_sec.description": "지정한 시간 동안 데이터가 수신되지 않으면 해당 연결을 자동으로 끊고 다시 연결합니다."
+              }
+            }
+          },
+          "builtin.guest.macos": {
+            "manifest": {
+              "name": "macOS 가상 머신 지원",
+              "description": "macOS 게스트 드라이버, 시작 준비, 설치 안내 및 호스트 호환성 기능을 제공합니다.",
+              "fields": {
+                "settings.title": "macOS 가상 머신",
+                "setting.install_guide.title": "가상 머신 창 설치 안내",
+                "setting.install_guide.description": "가상 머신 창 옆에 macOS 설치 및 복구 단계별 안내를 표시합니다.",
+                "setting.whpx_fallback.title": "WHPX 호환 모드 자동 전환",
+                "setting.whpx_fallback.description": "호스트가 중첩 가상화 속성을 거부하면 kernel-irqchip=off를 자동으로 추가해 첫 부팅 충돌을 방지합니다. 문제 진단 시에만 끄세요.",
+                "setting.win10_cold_reboot.title": "Windows 10 콜드 재부팅 보정",
+                "setting.win10_cold_reboot.description": "Windows 10에서 macOS가 재시동된 후 가상 머신을 자동으로 다시 시작합니다. 문제 진단 시에만 끄세요."
+              }
+            }
+          },
+          "builtin.images.macos": {
+            "manifest": {
+              "name": "macOS 이미지",
+              "description": "Apple의 공식 macOS 이미지를 찾아 다운로드하고 관리합니다."
+            }
+          },
+          "builtin.input": {
+            "manifest": {
+              "name": "호스트 입력 서비스 및 입력기 연결",
+              "description": "Windows 입력기로 가상 머신에 직접 텍스트를 입력합니다."
+            }
+          },
+          "builtin.network.npcap": {
+            "manifest": {
+              "name": "Npcap 네트워크 브리지",
+              "description": "Npcap을 통해 가상 머신별 물리 어댑터 브리지 연결과 실행 중 업링크 전환을 제공합니다."
+            }
+          }
+        }
+      }
+    ]
+  }
+}

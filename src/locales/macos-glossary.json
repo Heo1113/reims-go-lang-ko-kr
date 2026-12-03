@@ -1,0 +1,14 @@
+{
+  "macos.recovery": "복구",
+  "macos.utilitiesTerminal": "유틸리티 › 터미널",
+  "macos.appsUtilitiesTerminal": "응용 프로그램 › 유틸리티 › 터미널",
+  "macos.reinstallMacOS": "macOS 다시 설치",
+  "macos.diskUtility": "디스크 유틸리티",
+  "macos.showAllDevices": "보기 › 모든 기기 보기",
+  "macos.erase": "지우기",
+  "macos.volume": "볼륨",
+  "macos.guidPartitionMap": "GUID 파티션 맵",
+  "macos.setupAssistant": "설정 지원",
+  "macos.otherSignInSetUpLater": "기타 로그인 옵션 › 나중에 설정",
+  "macos.finder": "Finder"
+}

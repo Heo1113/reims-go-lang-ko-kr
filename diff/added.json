@@ -1,0 +1,1304 @@
+[
+    {
+        "file":  "core.json",
+        "key":  "helpWebsite",
+        "en12":  "Official Website",
+        "params":  ""
+    },
+    {
+        "file":  "core.json",
+        "key":  "helpDocs",
+        "en12":  "Documentation",
+        "params":  ""
+    },
+    {
+        "file":  "vm.json",
+        "key":  "bridgeCreateCommandHint",
+        "en12":  "This command creates the base configuration; the manager applies bridging afterward. Running this command alone does not configure the host uplink.",
+        "params":  ""
+    },
+    {
+        "file":  "vm.json",
+        "key":  "netBridge",
+        "en12":  "Bridged network",
+        "params":  ""
+    },
+    {
+        "file":  "vm.json",
+        "key":  "netCustom",
+        "en12":  "Custom network",
+        "params":  ""
+    },
+    {
+        "file":  "vm.json",
+        "key":  "specNetBridgeTip",
+        "en12":  "Joins the LAN through Npcap on the selected uplink; the LAN supplies its address",
+        "params":  ""
+    },
+    {
+        "file":  "vm.json",
+        "key":  "failDrop",
+        "en12":  "Couldn’t drop into the VM",
+        "params":  ""
+    },
+    {
+        "file":  "vm.json",
+        "key":  "guestToolsHostDNS",
+        "en12":  "Host DNS proxy",
+        "params":  ""
+    },
+    {
+        "file":  "vm.json",
+        "key":  "hostDNSStatusActive",
+        "en12":  "Active",
+        "params":  ""
+    },
+    {
+        "file":  "vm.json",
+        "key":  "hostDNSStatusStale",
+        "en12":  "Config outdated",
+        "params":  ""
+    },
+    {
+        "file":  "vm.json",
+        "key":  "hostDNSStatusPending",
+        "en12":  "Not applied",
+        "params":  ""
+    },
+    {
+        "file":  "vm.json",
+        "key":  "hostDNSStatusStillActive",
+        "en12":  "Still active in macOS",
+        "params":  ""
+    },
+    {
+        "file":  "vm.json",
+        "key":  "hostDNSOffHint",
+        "en12":  "Enable when upstream blocks UDP/53 and the VM loses network",
+        "params":  ""
+    },
+    {
+        "file":  "vm.json",
+        "key":  "hostDNSApplyHint",
+        "en12":  "Run in macOS Terminal to apply",
+        "params":  ""
+    },
+    {
+        "file":  "vm.json",
+        "key":  "hostDNSAttachHint",
+        "en12":  "Attach Guest Tools to apply the proxy",
+        "params":  ""
+    },
+    {
+        "file":  "vm.json",
+        "key":  "hostDNSStaleHint",
+        "en12":  "Run again in macOS Terminal to repair the proxy",
+        "params":  ""
+    },
+    {
+        "file":  "vm.json",
+        "key":  "hostDNSDisableCmdHint",
+        "en12":  "Run in macOS Terminal to restore previous DNS settings",
+        "params":  ""
+    },
+    {
+        "file":  "vm.json",
+        "key":  "toastHostDNSOn",
+        "en12":  "Host DNS proxy enabled",
+        "params":  ""
+    },
+    {
+        "file":  "vm.json",
+        "key":  "toastHostDNSOff",
+        "en12":  "Host DNS proxy disabled",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "npcapInstalled",
+        "en12":  "Driver installation detected; the uplink is checked when applying. Keep the manager running",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "npcapMissing",
+        "en12":  "A complete installation was not detected. Downloaded from the official website when applying, or install now. Confirm the license and UAC in the official wizard",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "npcapInstall",
+        "en12":  "Download and install",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "npcapInstalling",
+        "en12":  "Preparing Npcap. Complete the official installer; availability will be checked afterwards",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "npcapStopFirst",
+        "en12":  "Shut down all VMs before installing the driver",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgePlanPending",
+        "en12":  "Checking the uplink and Npcap installation",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgeIndependentHint",
+        "en12":  "Bridging uses Npcap on the selected uplink. Keep the manager running",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "networkNAT",
+        "en12":  "NAT",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "networkBridge",
+        "en12":  "Bridged",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgeLoading",
+        "en12":  "Checking network",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgeReady",
+        "en12":  "Npcap bridging configured · Uplink available",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgeNeedsRepair",
+        "en12":  "Npcap bridging configured · Check required",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgeCustom",
+        "en12":  "Custom network",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgeCurrent",
+        "en12":  "Current configuration",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgeModeDesc",
+        "en12":  "NAT shares the host connection; bridging joins the local network",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgeStopFirst",
+        "en12":  "Shut down this VM to change network mode. Bridged uplinks can change while running",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgeSaveOther",
+        "en12":  "Save or reset other changes before switching networks",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgeUplink",
+        "en12":  "Uplink adapter",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgeUplinkHint",
+        "en12":  "Choose one connected wired or WLAN adapter independently for each VM",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgeLiveSwitchHint",
+        "en12":  "Changing uplinks reconnects the main adapter to trigger DHCP renewal. Allow a few seconds to reconnect; adjust static addresses manually",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgeConnected",
+        "en12":  "Connected",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgeDisconnected",
+        "en12":  "Disconnected",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgeNoAdapters",
+        "en12":  "No physical adapters available",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgeRecoveryPending",
+        "en12":  "The last VM network change is incomplete. Shut down this VM and choose Check and repair",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgeApplyTitle",
+        "en12":  "Apply network mode",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgeApply",
+        "en12":  "Apply network",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgeRepair",
+        "en12":  "Check and repair",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "bridgeApplyHint",
+        "en12":  "Network changes apply separately. Shut down this VM to change mode; bridged uplinks can change while running without reconfiguring other VMs. Host adapter IP, DNS, and bindings remain unchanged",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "keymapCaptureHostShortcutsTitle",
+        "en12":  "Capture Host Shortcuts",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "keymapCaptureHostShortcutsDesc",
+        "en12":  "Block Windows shortcuts that use Win or Alt while the VM is focused. Unmapped Win and Alt keys act as Command and Option in macOS.",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "aboutWebsiteSub",
+        "en12":  "Downloads, docs, plugin market and compatibility list on reims.dev",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "resScaleToFitWindow",
+        "en12":  "Scale to fit window",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "sshNeedsNAT",
+        "en12":  "Port forwarding is for NAT; other LAN devices can reach a bridged VM directly, while host-to-guest services use the Guest Tools channel",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "nestedVirtLabel",
+        "en12":  "Nested virtualization",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "nestedVirtDesc",
+        "en12":  "Lets macOS run its own virtual machines. Applies on a full restart.",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "nestedVirtUnavailable",
+        "en12":  "The Windows host does not provide VMX through WHPX.",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "nestedVirtInvalid",
+        "en12":  "The saved setting could not be read. The VM starts with the default CPU settings.",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "targetDisplayTitle",
+        "en12":  "Launch display",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "targetDisplayPrimaryDefault",
+        "en12":  "Primary display (default)",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "targetDisplayNumbered",
+        "en12":  "Display {n}",
+        "params":  "n"
+    },
+    {
+        "file":  "settings.json",
+        "key":  "targetDisplayRunningHint",
+        "en12":  "Switching while running moves the VM window right away and applies on next start",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "targetDisplayStoppedHint",
+        "en12":  "Choose which physical display opens the VM window; applies on next start",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "targetDisplaySingleHint",
+        "en12":  "Only 1 display detected; connect another display to choose a launch screen",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "targetDisplayNoneHint",
+        "en12":  "No physical displays detected; uses the default window position",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "targetDisplayDisconnectedOption",
+        "en12":  "Disconnected · using primary",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "targetDisplayFallbackHint",
+        "en12":  "Saved {name} is disconnected; falling back to the primary display",
+        "params":  "name"
+    },
+    {
+        "file":  "settings.json",
+        "key":  "targetDisplayHint",
+        "en12":  "Target display: {name} ({w}×{h} at {scale}%)",
+        "params":  "h,name,scale,w"
+    },
+    {
+        "file":  "settings.json",
+        "key":  "targetDisplayToastMoved",
+        "en12":  "Switched to {display}",
+        "params":  "display"
+    },
+    {
+        "file":  "settings.json",
+        "key":  "targetDisplayToastSaved",
+        "en12":  "Launch display set to {display}; applies on next start",
+        "params":  "display"
+    },
+    {
+        "file":  "settings.json",
+        "key":  "targetDisplaySaveFailed",
+        "en12":  "Could not update launch display",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "hostDNSModeTitle",
+        "en12":  "VM DNS proxy mode",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "hostDNSModeSystem",
+        "en12":  "Host system resolver",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "hostDNSModeDoH",
+        "en12":  "DoH encrypted upstream",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "hostDNSModeSystemSub",
+        "en12":  "Uses Windows system DNS and local networks first; falls back to DoH for unsupported record types",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "hostDNSModeDoHSub",
+        "en12":  "Resolves all queries via the DoH upstream and inherits host proxy settings",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "hostDNSDoHTitle",
+        "en12":  "DoH upstream URL",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "hostDNSDoHSub",
+        "en12":  "Handles all queries in DoH mode and fallback record types in system mode",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "hostDNSPresetAliDNS",
+        "en12":  "AliDNS",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "hostDNSPresetDNSPod",
+        "en12":  "DNSPod",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "hostDNSPresetCloudflare",
+        "en12":  "Cloudflare",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "hostDNSPresetGoogle",
+        "en12":  "Google",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "hostDNSPresetCustom",
+        "en12":  "Custom",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "hostDNSCustomPlaceholder",
+        "en12":  "https://dns.example.com/dns-query",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "hostDNSInvalidURL",
+        "en12":  "Must be a valid https:// URL",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "hostDNSSaved",
+        "en12":  "Settings saved",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "hostDNSTest",
+        "en12":  "Test lookup",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "hostDNSTesting",
+        "en12":  "Testing…",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "hostDNSTestOK",
+        "en12":  "{domain} → {ips} · {ms} ms",
+        "params":  "domain,ips,ms"
+    },
+    {
+        "file":  "settings.json",
+        "key":  "hostDNSTestFailed",
+        "en12":  "Lookup failed: {reason}",
+        "params":  "reason"
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneTitle",
+        "en12":  "System timezone",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneLoading",
+        "en12":  "Loading…",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneHost",
+        "en12":  "Follow host (recommended)",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneOff",
+        "en12":  "Do not manage (set in macOS)",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneDesc",
+        "en12":  "Applies immediately via Guest Tools",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneSynced",
+        "en12":  "Synced: {tz}",
+        "params":  "tz"
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneSyncing",
+        "en12":  "Syncing to {tz} via Guest Tools",
+        "params":  "tz"
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneApplyFailed",
+        "en12":  "Guest Tools could not apply {tz} in macOS",
+        "params":  "tz"
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneUpgradeHint",
+        "en12":  "Run the command below in macOS Terminal to update Guest Tools to version {version}",
+        "params":  "version"
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneUpgradeAttachHint",
+        "en12":  "Attach the Guest Tools image on the VM details page to see the command for updating to version {version}",
+        "params":  "version"
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneApplyHint",
+        "en12":  "Run the command below once in macOS Terminal to authorize timezone sync",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneApplyAttachHint",
+        "en12":  "Attach the Guest Tools image on the VM details page to see the command for authorizing timezone sync",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneOffDesc",
+        "en12":  "Timezone sync is off; managed in macOS System Settings",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneHostUnknown",
+        "en12":  "Host timezone was not detected; pick a fixed timezone",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneSaved",
+        "en12":  "Timezone setting saved",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneShanghai",
+        "en12":  "Shanghai",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneHongKong",
+        "en12":  "Hong Kong",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneTaipei",
+        "en12":  "Taipei",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneTokyo",
+        "en12":  "Tokyo",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneSeoul",
+        "en12":  "Seoul",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneSingapore",
+        "en12":  "Singapore",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneLondon",
+        "en12":  "London",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneBerlin",
+        "en12":  "Berlin",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneLosAngeles",
+        "en12":  "Los Angeles",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneNewYork",
+        "en12":  "New York",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneSydney",
+        "en12":  "Sydney",
+        "params":  ""
+    },
+    {
+        "file":  "settings.json",
+        "key":  "guestTimezoneUTC",
+        "en12":  "UTC",
+        "params":  ""
+    },
+    {
+        "file":  "plugins.json",
+        "key":  "pluginApproveUIScriptWarn",
+        "en12":  "This plugin runs an interactive script (ui:script) inside the main window with full access to the interface; verify its source and SHA-256 before enabling",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.log.create_network_prepare",
+        "en12":  "Preparing network dependencies and checking the uplink",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.log.mode_applied",
+        "en12":  "Network mode applied: {mode}",
+        "params":  "mode"
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.log.uplink_switched",
+        "en12":  "Bridged uplink changed. The main adapter was notified to reconnect and renew DHCP",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.link_refresh",
+        "en12":  "Failed to notify the guest main adapter to reconnect",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.mode_managed",
+        "en12":  "Change bridged networking through the network mode settings",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.parameters_managed",
+        "en12":  "The main network parameters are managed by bridging settings. Change the network mode before editing them",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.packet_reconnect",
+        "en12":  "Timed out waiting for the guest forwarding channel to reconnect; restoring the previous uplink was attempted",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.log.refresh_failed",
+        "en12":  "Network settings were applied, but status could not be refreshed",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.log.packet_restore_failed",
+        "en12":  "Per-VM uplink recovery failed:",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.log.npcap_download",
+        "en12":  "Downloading and verifying the installer from the Npcap website",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.log.npcap_wizard",
+        "en12":  "Complete the official Npcap installer and UAC authorization. Keep all VMs shut down until installation finishes",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.log.npcap_ready",
+        "en12":  "Npcap is installed; the selected uplink will be checked before applying",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.create_bridge_pending",
+        "en12":  "VM {name} was created but bridging is incomplete and it has not been started. Retry in network settings without creating it again",
+        "params":  "name"
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.log.create_bridge_failed",
+        "en12":  "The VM was created, but bridging was not applied; its previous network configuration was retained:",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.log.management_restore_failed",
+        "en12":  "Guest Tools management channel recovery failed:",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.log.management_prepare_failed",
+        "en12":  "Guest Tools management channel preparation failed:",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.mode.off",
+        "en12":  "Off",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.mode.nat",
+        "en12":  "NAT",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.mode.bridge",
+        "en12":  "Bridged",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.operation_failed",
+        "en12":  "The network operation failed. Check the diagnostic details",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.record_invalid",
+        "en12":  "The VM network recovery record is invalid; shut down the VM and choose Check and repair to reset it",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.plugin_disabled",
+        "en12":  "Npcap Network Bridge is disabled; enable it on the Plugins page or choose another network mode",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.directory_missing",
+        "en12":  "The VM directory is missing",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.mode_invalid",
+        "en12":  "The network mode is not supported",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.custom_topology",
+        "en12":  "A custom network topology exists. Resolve the main net0 configuration before switching modes",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.stop_first",
+        "en12":  "Shut down this VM to change network mode or recover incomplete settings. Running bridged VMs can change uplinks",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.config_save",
+        "en12":  "The network configuration could not be saved",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.vm_lock",
+        "en12":  "Could not lock VM {name}. Wait for other operations to finish and retry",
+        "params":  "name"
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.vm_list_changed",
+        "en12":  "The VM list changed. Apply the network settings again",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.vm_directory_changed",
+        "en12":  "The directory of VM {name} changed. Apply the network settings again",
+        "params":  "name"
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.all_stop_first",
+        "en12":  "Before driver installation, shut down running or transitioning VMs. Resume and shut down suspended VMs, or discard their saved state: {names}",
+        "params":  "names"
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.vm_list_check",
+        "en12":  "Not all VM states could be checked; network migration was stopped",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.vm_network_check",
+        "en12":  "VM {name}\u0027s network could not be checked; migration was stopped",
+        "params":  "name"
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.vm_name_missing",
+        "en12":  "Enter the VM name first",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.host_rollback",
+        "en12":  "Restoring the original forwarding channel is incomplete",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.switch_unchanged",
+        "en12":  "The network switch failed; the VM configuration is unchanged",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.switch_rolled_back",
+        "en12":  "The network switch failed; the original configuration and forwarding channel were restored",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.physical_uplink_select",
+        "en12":  "Select a connected physical uplink adapter",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.packet_pending",
+        "en12":  "Per-VM uplink configuration is incomplete. Shut down the VM and apply its network settings or choose Check and repair",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.mac_invalid",
+        "en12":  "The VM network adapter identity is invalid",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.adapter_missing",
+        "en12":  "The uplink adapter is missing or has no Ethernet address",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.uplink_down",
+        "en12":  "The selected uplink adapter is disconnected",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.packet_loopback",
+        "en12":  "The per-VM bridge loopback channel could not be opened",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.packet_peer",
+        "en12":  "The forwarding connection did not pass VM process identity verification",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.legacy_transport",
+        "en12":  "Legacy bridge channels require a cold start: shut down a running VM normally, or confirm discarding its suspended state before starting again",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.npcap_host_unsupported",
+        "en12":  "This Npcap installation does not support bidirectional host access. Upgrade to Npcap 1.83 or later",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "cli.resume.handing_to_window",
+        "en12":  "Handing {name} to the running Reims-Go for resume...",
+        "params":  "name"
+    },
+    {
+        "file":  "native.json",
+        "key":  "cli.resume.spawning_tray",
+        "en12":  "Starting Reims-Go in the tray to resume {name}...",
+        "params":  "name"
+    },
+    {
+        "file":  "native.json",
+        "key":  "cli.resume.canceled",
+        "en12":  "Stopped waiting; Reims-Go continues resuming {name}",
+        "params":  "name"
+    },
+    {
+        "file":  "native.json",
+        "key":  "cli.resume.timeout",
+        "en12":  "Reims-Go did not report resuming {name} within {timeout}; check the manager logs and quit any older manager first",
+        "params":  "name,timeout"
+    },
+    {
+        "file":  "native.json",
+        "key":  "cli.resume.managed_ok",
+        "en12":  "{name} has resumed; the Reims-Go window process manages its networking and Guest Tools channels",
+        "params":  "name"
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.cli_managed_required",
+        "en12":  "Bridged networking requires the running manager; start or resume using the manager\u0027s current data directory",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.network_busy",
+        "en12":  "Network preparation or a VM start is in progress; try again shortly",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.npcap_install_check",
+        "en12":  "Npcap installation status could not be checked; starting was blocked. Try again shortly",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.npcap_download",
+        "en12":  "Npcap download failed; the original network configuration is unchanged",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.npcap_signature",
+        "en12":  "Npcap signature verification failed; the installer was not run",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.npcap_unready",
+        "en12":  "Npcap is not ready. Complete installation or restart as requested by the installer and retry; the original network configuration is unchanged",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.npcap_installer_open",
+        "en12":  "The Npcap installer could not be opened, or UAC was cancelled",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.npcap_install_pending",
+        "en12":  "Npcap installation is still pending. Complete the wizard and apply network settings again",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.npcap_reboot_required",
+        "en12":  "Npcap was installed. Restart Windows and apply network settings again",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.npcap_reboot_retry",
+        "en12":  "The Npcap installer requires a Windows restart before retrying",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.npcap_cancelled",
+        "en12":  "Npcap installation was cancelled; the original network configuration is unchanged",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.npcap_install_failed",
+        "en12":  "Npcap installation did not complete (exit code {status}); the original network configuration is unchanged",
+        "params":  "status"
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.packet_windows_only",
+        "en12":  "Per-VM uplinks are only supported on Windows",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.npcap_missing",
+        "en12":  "A complete, usable Npcap installation was not detected; download and install or repair it",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.adapter_guid_invalid",
+        "en12":  "The uplink adapter identifier is invalid",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.pcap_open",
+        "en12":  "The selected uplink\u0027s Npcap interface could not be opened",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.pcap_settings",
+        "en12":  "Per-VM uplink capture settings could not be applied",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.pcap_activate",
+        "en12":  "The selected uplink could not be activated. Check that Npcap is enabled and the adapter is connected",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.pcap_link_type",
+        "en12":  "The selected uplink is not in Npcap Ethernet-compatible mode",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.pcap_filter_compile",
+        "en12":  "The uplink capture filter could not be compiled",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.pcap_filter_apply",
+        "en12":  "The uplink capture filter could not be applied",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.pcap_nonblock",
+        "en12":  "Non-blocking uplink capture could not be enabled",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.pcap_disconnected",
+        "en12":  "The uplink capture interface disconnected",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.frame_length",
+        "en12":  "The Ethernet frame length is invalid",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.pcap_send",
+        "en12":  "Sending through the selected uplink failed",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.wmi_query",
+        "en12":  "Windows {name} could not be read",
+        "params":  "name"
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.management_ports",
+        "en12":  "The Guest Tools management channel ports are invalid",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.management_channel",
+        "en12":  "The Guest Tools management channel could not be opened",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.args_escape",
+        "en12":  "The network arguments end with an incomplete escape",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.args_quote",
+        "en12":  "The network arguments contain an unterminated quote",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.args_entry",
+        "en12":  "Another network configuration entry exists. Resolve custom network arguments first",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.args_separate",
+        "en12":  "Network options and their values must be separate arguments",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.args_value",
+        "en12":  "A network argument is missing its value",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.args_duplicate_field",
+        "en12":  "The network arguments contain duplicate fields",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.args_duplicate_main",
+        "en12":  "The main network net0 is duplicated; no changes were made",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.args_main_unknown",
+        "en12":  "The VM\u0027s main adapter could not be uniquely identified. Enable and save NAT before switching to bridged mode",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.args_custom_override",
+        "en12":  "Custom main network properties override the configuration; no changes were made",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.args_generated_read",
+        "en12":  "The VM\u0027s generated network arguments could not be read",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.args_generated_mismatch",
+        "en12":  "The generated main network arguments do not match the selected mode",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.args_mac_missing",
+        "en12":  "The main adapter identity could not be identified",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "network.err.packet_port",
+        "en12":  "The per-VM uplink channel port is invalid",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "validate.invalid_network_mode",
+        "en12":  "Choose Off, NAT or Bridged networking",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "validate.bridge_uplink_required",
+        "en12":  "Choose an uplink adapter for bridged networking",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "runtime.install_in_use",
+        "en12":  "Stop the VMs using this runtime and try the import again",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "vmstart.nested_vmx.invalid",
+        "en12":  "The nested virtualization setting could not be read. Starting with the default CPU settings.",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "vmstart.nested_vmx.unavailable",
+        "en12":  "Nested virtualization is unavailable with the current Windows host and interrupt controller settings.",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "err.clone.backing_in_use",
+        "en12":  "Delete “{clone}” before continuing because it still depends on this disk",
+        "params":  "clone"
+    },
+    {
+        "file":  "native.json",
+        "key":  "err.clone.disk_busy",
+        "en12":  "Wait for the operation on this disk to finish and try again",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "err.clone.registry_busy",
+        "en12":  "Wait for the other VM operation to finish and try again",
+        "params":  ""
+    },
+    {
+        "file":  "native.json",
+        "key":  "err.clone.disk_running",
+        "en12":  "Stop “{name}” before cloning the disk it is using",
+        "params":  "name"
+    }
+]

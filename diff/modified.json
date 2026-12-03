@@ -1,0 +1,68 @@
+[
+    {
+        "file":  "core.json",
+        "key":  "helpProjectPage",
+        "en11":  "Project Page",
+        "en12":  "GitHub Repository",
+        "ko11":  "프로젝트 홈페이지",
+        "p11":  "",
+        "p12":  "",
+        "pk11":  "",
+        "paramChanged":  false
+    },
+    {
+        "file":  "vm.json",
+        "key":  "cloneDesc",
+        "en11":  "Makes an instant copy-on-write clone that takes almost no space and leaves the original untouched",
+        "en12":  "This clone shares the source disk, so delete the clone before starting the source VM or changing its disk",
+        "ko11":  "원본 디스크를 공유하고 변경분만 따로 저장하는 복제본을 즉시 만듭니다. 처음에는 공간을 거의 차지하지 않습니다.",
+        "p11":  "",
+        "p12":  "",
+        "pk11":  "",
+        "paramChanged":  false
+    },
+    {
+        "file":  "settings.json",
+        "key":  "aboutProjectSub",
+        "en11":  "Source code, releases and docs on GitHub",
+        "en12":  "Source code and releases on GitHub",
+        "ko11":  "GitHub에서 소스 코드, 릴리스 및 문서 보기",
+        "p11":  "",
+        "p12":  "",
+        "pk11":  "",
+        "paramChanged":  false
+    },
+    {
+        "file":  "native.json",
+        "key":  "runtime.remove_in_use",
+        "en11":  "The runtime “{commit}” is in use or could not be safely removed. Close its VM and other programs using the runtime, then try again.",
+        "en12":  "runtime \"{commit}\" is in use by a running VM; stop the VM and try again",
+        "ko11":  "런타임 “{commit}”이 사용 중이거나 안전하게 삭제할 수 없습니다. 해당 가상 머신과 런타임을 쓰는 프로그램을 닫은 뒤 다시 시도하세요.",
+        "p11":  "commit",
+        "p12":  "commit",
+        "pk11":  "commit",
+        "paramChanged":  false
+    },
+    {
+        "file":  "native.json",
+        "key":  "err.commit_memory",
+        "en11":  "Not enough memory to start: this VM needs {need, number, .0} GB and Windows can commit only {avail, number, .1} GB more. Close some programs, or set its memory to {rec, number, .0} GB",
+        "en12":  "Not enough memory to start: this VM needs {need, number, .0} GB ({mem, number, .0} GB guest memory plus overhead) and Windows can commit at most {avail, number, .1} GB more, counting how far the page file can grow. Close some programs, or set its memory to {rec, number, .0} GB",
+        "ko11":  "시작할 메모리가 부족합니다. 가상 머신에는 {need, number, .0} GB가 필요하며 Windows에서 {avail, number, .1} GB만 추가 할당할 수 있습니다. 다른 프로그램을 닫거나 가상 머신 메모리를 {rec, number, .0} GB로 설정하세요.",
+        "p11":  "avail,need,rec",
+        "p12":  "avail,mem,need,rec",
+        "pk11":  "avail,need,rec",
+        "paramChanged":  true
+    },
+    {
+        "file":  "native.json",
+        "key":  "validate.memory_exceeds_commit",
+        "en11":  "Memory {mem, number, .0}G can\u0027t fit in Windows\u0027 commit limit ({limit, number, .1} GB including the page file); choose {rec, number, .0}G or less",
+        "en12":  "Memory {mem, number, .0}G can\u0027t fit in Windows\u0027 commit limit ({limit, number, .1} GB, counting how far the page file can grow); choose {rec, number, .0}G or less",
+        "ko11":  "설정한 메모리 {mem, number, .0}G가 Windows의 커밋 한도(페이지 파일 포함 {limit, number, .1} GB)를 초과합니다. {rec, number, .0}G 이하로 설정하세요.",
+        "p11":  "limit,mem,rec",
+        "p12":  "limit,mem,rec",
+        "pk11":  "limit,mem,rec",
+        "paramChanged":  false
+    }
+]
