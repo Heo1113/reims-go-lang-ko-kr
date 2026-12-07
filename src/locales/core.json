@@ -20,7 +20,10 @@
   "resizeLogPanel": "끌어서 로그 창 높이 조절",
   "logButton": "로그",
   "footerMemTip": "시스템 메모리 {total} GB 중 {used} GB 사용 중 · 사용 가능 {avail} GB",
-  "footerRunningVMs": "{n, plural, other {#대 실행 중}}",
+  "footerRunningVMs": {
+    "message": "{n, plural, other {#대 실행 중}}",
+    "$comment": "底部状态栏运行中虚拟机计数"
+  },
   "footerMemLabel": "메모리",
   "footerMemValue": "{used} / {total} GB",
   "footerDiskLabel": "디스크",
@@ -58,9 +61,16 @@
   "updateFailed": "업데이트 실패",
   "updateDoneToast": "업데이트한 버전: {v}",
   "updateConfirmTitle": "다시 시작하여 {v} 설치",
-  "updateConfirmBody": "{n, plural, other {가상 머신 #대가 실행 중입니다. 앱이 재시작되는 동안 가상 머신은 계속 실행되며, 클립보드·공유 폴더·입력 연결은 몇 초간 일시 중지됩니다.}}",
+  "updateConfirmBody": {
+    "message": "{n, plural, other {가상 머신 #대가 실행 중입니다. 앱이 재시작되는 동안 가상 머신은 계속 실행되며, 클립보드·공유 폴더·입력 연결은 몇 초간 일시 중지됩니다.}}",
+    "$comment": "应用内更新重启确认弹窗正文"
+  },
   "updateConfirmWin10": "이 Windows 10 호스트에서는 macOS가 다음에 재시동된 후 가상 머신을 직접 다시 시작해야 합니다.",
   "taskAppUpdate": "Reims-Go {v} 다운로드 중",
+  "taskPluginDownload": "{name} 다운로드 중",
+  "closeDownloadsTitle": "Reims-Go를 종료할까요?",
+  "closeDownloadsDesc": "다운로드가 진행 중입니다. 종료하면 다운로드가 중단됩니다.",
+  "closeDownloadsConfirm": "종료",
   "settingsAbout": "정보",
   "themeLight": "밝게",
   "themeDark": "어둡게",
@@ -72,28 +82,48 @@
   "logErrorsOnly": "오류 및 경고",
   "logCopy": "로그 복사",
   "newVM": "새 가상 머신",
-  "start": "시작",
+  "start": {
+    "message": "시작",
+    "$comment": "主操作动词按钮：启动虚拟机",
+    "$maxLength": 16
+  },
   "starting": "시작 중",
-  "stop": "종료",
+  "stop": {
+    "message": "종료",
+    "$comment": "动词按钮：正常关闭虚拟机（ACPI 关机）",
+    "$maxLength": 16
+  },
   "restart": "다시 시작",
   "forceStop": "강제 종료",
   "shutdownMode": "종료 방식",
   "eject": "설치 이미지 꺼내기",
   "settings": "설정",
-  "more": "더 보기",
+  "more": {
+    "message": "더 보기",
+    "$comment": "动词/下拉菜单按钮：展开更多操作",
+    "$maxLength": 14
+  },
   "openFolder": "폴더에서 보기",
   "delete": "삭제…",
   "viewLogs": "로그 보기",
   "refresh": "새로 고침",
   "copy": "복사",
   "clear": "지우기",
+  "confirm": "확인",
+  "open": "열기",
+  "formRequiredFields": "필수 항목을 입력하세요: {fields}",
+  "overview": "개요",
   "cancel": "취소",
   "close": "닫기",
   "save": "저장",
   "jumpLatest": "최신 로그로 이동",
   "expandLogs": "로그 표시",
   "collapseLogs": "로그 숨기기",
-  "off": "끔",
+  "off": {
+    "message": "끔",
+    "$comment": "开关状态值：已关闭（状态词，非动作按钮）",
+    "$maxLength": 12
+  },
   "logActivity": "활동",
   "logSerial": "직렬 포트",
   "logQemu": "QEMU",
@@ -101,7 +131,10 @@
   "taskDownload": "macOS {v} 다운로드 중",
   "taskRecoveryDownload": "‘{name}’용 온라인 복구 이미지 다운로드 중",
   "taskCreate": "가상 머신 만드는 중: {name}",
-  "tasksRunning": "{n, plural, other {작업 #개 진행 중}}",
+  "tasksRunning": {
+    "message": "{n, plural, other {작업 #개 진행 중}}",
+    "$comment": "底部后台任务队列汇总"
+  },
   "pauseDownload": "다운로드 일시 중지",
   "cancelCreate": "만들기 취소",
   "cancelQueue": "대기 중인 다운로드 취소",
@@ -116,6 +149,7 @@
   "taskRuntime": "런타임 {v} 설치 중",
   "toastRuntimeReady": "런타임 {v} 설치 완료",
   "failRuntime": "런타임 설치 실패",
+  "runtimeActivationFailed": "런타임 활성화 실패",
   "toastSaved": "저장했습니다",
   "toastSavedNextStart": "저장했습니다. 다음 시작 시 적용됩니다.",
   "toastCopied": "복사했습니다",
@@ -145,37 +179,104 @@
   "shortcutBarFullscreen": "전체 화면 전환",
   "shortcutBarRelease": "키보드와 마우스 캡처 해제",
   "guestLang": "macOS 시스템 언어",
-  "toastBorderlessUpdated": "전체 화면 시작 설정을 저장했습니다",
-  "toastBorderlessNextStart": "전체 화면 시작 설정을 저장했습니다. 다음 시작 시 적용됩니다.",
-  "on": "켬",
+  "on": {
+    "message": "켬",
+    "$comment": "开关状态值：已开启（状态词，非动作按钮）",
+    "$maxLength": 12
+  },
   "safeModeBanner": "안전 모드입니다. 모든 타사 플러그인이 꺼져 있으며 기본 제공 테마를 사용합니다.",
   "safeModeManagePlugins": "플러그인 관리",
   "panelLoadFailed": "패널을 불러올 수 없습니다",
   "pluginSafeModeShort": "안전 모드",
   "sidebarItemAria": "{label}, {state}",
-  "localeAuto": "시스템 기본값",
-  "localeAutoDetail": "현재 언어: {tag}",
-  "errRawDetailsToggle": "기술 정보",
-  "errCopyDetails": "진단 정보 복사",
-  "uptimeHoursMinutes": "{h}시간 {m}분",
-  "uptimeMinutesSeconds": "{m}분 {s}초",
-  "uptimeSeconds": "{s}초",
-  "guestLangZhHansUS": "중국어 간체",
-  "guestLangZhHantUS": "중국어 번체",
-  "guestLangEnUS": "영어 (미국)",
-  "guestLangJaJP": "일본어",
-  "guestLangKoKR": "한국어",
-  "guestKbdUSRecommended": "미국식 키보드 권장",
-  "guestKbdUS": "미국식 키보드",
-  "guestKbdPinyin": "병음 입력기",
-  "errorBoundaryTitle": "화면을 표시할 수 없습니다",
-  "errorBoundaryReload": "화면 다시 불러오기",
-  "fontMissingFoDHint": "Windows에 {script} 선택적 글꼴이 설치되어 있지 않아 안내 창에 대체 글꼴이 사용될 수 있습니다. Windows 설정의 앱 › 선택적 기능에서 설치할 수 있습니다.",
+  "localeAuto": {
+    "message": "시스템 기본값",
+    "$comment": "语言选择器首项：自动跟随 Windows 显示语言并匹配已安装的语言包"
+  },
+  "localeAutoDetail": {
+    "message": "현재 언어: {tag}",
+    "$comment": "跟随系统选项右侧展示的当前检测到的系统语种标签"
+  },
+  "errRawDetailsToggle": {
+    "message": "기술 정보",
+    "$comment": "错误提示框展开底层原始报错日志的折叠按钮（设计规范 §7.1）"
+  },
+  "errCopyDetails": {
+    "message": "진단 정보 복사",
+    "$comment": "一键复制错误码与原始技术堆栈供提交 Issue 使用"
+  },
+  "uptimeHoursMinutes": {
+    "message": "{h}시간 {m}분",
+    "$comment": "虚拟机运行时长（含小时与分钟）"
+  },
+  "uptimeMinutesSeconds": {
+    "message": "{m}분 {s}초",
+    "$comment": "虚拟机运行时长（含分钟与秒）"
+  },
+  "uptimeSeconds": {
+    "message": "{s}초",
+    "$comment": "虚拟机运行时长（不足 1 分钟）"
+  },
+  "guestLangZhHansUS": {
+    "message": "중국어 간체",
+    "$comment": "客体 macOS 系统语言名称：简体中文"
+  },
+  "guestLangZhHantUS": {
+    "message": "중국어 번체",
+    "$comment": "客体 macOS 系统语言名称：繁体中文"
+  },
+  "guestLangEnUS": {
+    "message": "영어 (미국)",
+    "$comment": "客体 macOS 系统语言名称：美式英语"
+  },
+  "guestLangJaJP": {
+    "message": "일본어",
+    "$comment": "客体 macOS 系统语言名称：日语"
+  },
+  "guestLangKoKR": {
+    "message": "한국어",
+    "$comment": "客体 macOS 系统语言名称：韩语"
+  },
+  "guestKbdUSRecommended": {
+    "message": "미국식 키보드 권장",
+    "$comment": "客体键盘布局副标题（终端输命令不易出错）"
+  },
+  "guestKbdUS": {
+    "message": "미국식 키보드",
+    "$comment": "客体键盘布局副标题：美式键盘"
+  },
+  "guestKbdPinyin": {
+    "message": "병음 입력기",
+    "$comment": "客体键盘布局副标题：简体拼音输入法"
+  },
+  "errorBoundaryTitle": {
+    "message": "화면을 표시할 수 없습니다",
+    "$comment": "React 顶层错误边界兜底标题"
+  },
+  "errorBoundaryReload": {
+    "message": "화면 다시 불러오기",
+    "$comment": "React 顶层错误边界恢复按钮"
+  },
+  "fontMissingFoDHint": {
+    "message": "Windows에 {script} 선택적 글꼴이 설치되어 있지 않아 안내 창에 대체 글꼴이 사용될 수 있습니다. Windows 설정의 앱 › 선택적 기능에서 설치할 수 있습니다.",
+    "$comment": "纯净英文版 Windows 缺少东亚按需字体包（FoD）时的非阻断提示"
+  },
   "dataRootReadOnlyTitle": "지금은 이 데이터 폴더를 사용할 수 없습니다",
   "dataRootReadOnlyFolder": "데이터 폴더",
   "dataRootReadOnlyDetail": "자세히",
   "dataRootRepair": "버전 기록 복구",
   "dataRootRetry": "다시 시도",
   "dataRootChooseOther": "다른 데이터 폴더 선택",
-  "dataRootChooseTitle": "데이터 폴더 선택"
+  "dataRootChooseTitle": "데이터 폴더 선택",
+  "elevateTitle": "관리자 권한",
+  "elevateConfirm": "계속",
+  "elevateSource": "요청한 플러그인: {name}",
+  "elevateActionHyperVEnableTitle": "Windows Hyper-V 켜기",
+  "elevateActionHyperVEnableDesc": "Windows 사용자 계정 컨트롤(UAC)에서 승인하면 Hyper-V 선택적 기능을 켭니다. 적용하려면 직접 Windows를 다시 시작하세요.",
+  "elevateActionHyperVAdminTitle": "현재 사용자를 Hyper-V 관리자 그룹에 추가",
+  "elevateActionHyperVAdminDesc": "Windows 사용자 계정 컨트롤(UAC)에서 승인하면 현재 계정으로 이 PC의 모든 Hyper-V 가상 머신을 관리할 수 있습니다. 권한을 적용하려면 Windows에서 로그아웃한 뒤 다시 로그인하세요.",
+  "elevateActionSandboxEnableTitle": "Windows 샌드박스 켜기",
+  "elevateActionSandboxEnableDesc": "Windows 사용자 계정 컨트롤(UAC)에서 승인하면 Windows 샌드박스 선택적 기능을 켭니다. 적용하려면 직접 Windows를 다시 시작하세요.",
+  "elevateActionFallbackTitle": "관리자 권한으로 {action} 실행",
+  "elevateActionFallbackDesc": "Windows 사용자 계정 컨트롤(UAC) 창이 열립니다. Reims-Go에서 Windows를 자동으로 다시 시작하지는 않습니다."
 }

@@ -1,4 +1,5 @@
 {
+  "plugin.runtime_settings_skipped": "현재 런타임에서 다음 설정을 적용할 수 없습니다: {settings}. 해당 설정을 지원하는 런타임으로 전환하세요.",
   "network.log.create_network_prepare": "네트워크 종속성을 준비하고 업링크를 확인하는 중입니다",
   "network.log.mode_applied": "네트워크 모드가 적용되었습니다: {mode}",
   "network.log.uplink_switched": "브리지 업링크가 변경되었습니다. DHCP 갱신을 위해 기본 어댑터에 재연결을 알렸습니다.",
@@ -40,6 +41,7 @@
   "network.err.packet_pending": "가상 머신별 업링크 구성이 완료되지 않았습니다. 가상 머신을 종료한 뒤 네트워크 설정을 다시 적용하거나 ‘점검 및 복구’를 선택하세요.",
   "network.err.mac_invalid": "가상 머신 네트워크 어댑터 식별자가 올바르지 않습니다",
   "network.err.adapter_missing": "업링크 어댑터가 없거나 이더넷 주소가 없습니다",
+  "network.err.adapter_ambiguous": "여러 가상 어댑터가 이 업링크를 공유해 전달에 사용할 인터페이스를 확인할 수 없습니다.",
   "network.err.uplink_down": "선택한 업링크 어댑터의 연결이 끊어졌습니다",
   "network.err.packet_loopback": "가상 머신별 브리지 루프백 채널을 열 수 없습니다",
   "network.err.packet_peer": "전달 연결이 가상 머신 프로세스 신원 검증을 통과하지 못했습니다",
@@ -102,11 +104,30 @@
   "doctor.os": "운영체제",
   "doctor.cpu": "CPU 및 코어 구성",
   "doctor.pcores": "P 코어 (성능 코어)",
-  "doctor.pcores.detail": "{count, plural, other {코어 #개}}, 마스크 {mask} (CPU {cpus})",
+  "doctor.pcores.detail": {
+    "message": "{count, plural, other {코어 #개}}, 마스크 {mask} (CPU {cpus})",
+    "$params": [
+      "count",
+      "mask",
+      "cpus"
+    ]
+  },
   "doctor.ecores": "E 코어 (효율 코어)",
-  "doctor.ecores.detail": "{count, plural, other {코어 #개}} (CPU {cpus})",
+  "doctor.ecores.detail": {
+    "message": "{count, plural, other {코어 #개}} (CPU {cpus})",
+    "$params": [
+      "count",
+      "cpus"
+    ]
+  },
   "doctor.ram": "호스트 메모리",
-  "doctor.ram.detail": "총 {total, number, .1} GB / 사용 가능 {avail, number, .1} GB",
+  "doctor.ram.detail": {
+    "message": "총 {total, number, .1} GB / 사용 가능 {avail, number, .1} GB",
+    "$params": [
+      "total",
+      "avail"
+    ]
+  },
   "doctor.disk": "데이터 드라이브 여유 공간",
   "doctor.whpx": "Windows 하이퍼바이저 플랫폼 (WHPX)",
   "doctor.whpx.ok": "준비됨 (WinHvPlatform.dll 활성, 하이퍼바이저 실행 중)",
@@ -120,44 +141,186 @@
   "doctor.gpu.compat.warn": "알려진 호환성 문제",
   "doctor.gpu.compat.unsupported": "vGPU 미지원",
   "doctor.gpu.compat.unknown": "Vulkan 기능 미확인",
-  "doctor.gpu.warn.amd_legacy": "Windows에서 AMD Vega/Polaris를 사용하면 검은 화면이 나타나거나 장치 연결이 끊길 수 있습니다({ref}). 다른 외장 GPU를 선택하거나 가상 머신을 VMware SVGA로 전환하세요.",
-  "doctor.gpu.warn.amd_rdna2": "이 AMD GPU는 Windows에서 장치 연결이 끊기는 문제가 보고되었습니다({ref}). 멈춤이 발생하면 드라이버를 업데이트하거나 임시로 VMware SVGA를 사용하세요.",
-  "doctor.gpu.err.vulkan_too_old": "현재 Vulkan 버전({ver})이 최소 요구 버전 1.3보다 낮습니다. GPU 드라이버를 업데이트하거나 VMware SVGA를 사용하세요.",
-  "doctor.gpu.err.missing_ext": "필수 Vulkan 확장({ext})이 없습니다. GPU 드라이버를 업데이트하거나 VMware SVGA를 사용하세요.",
+  "doctor.gpu.warn.amd_legacy": {
+    "message": "Windows에서 AMD Vega/Polaris를 사용하면 검은 화면이 나타나거나 장치 연결이 끊길 수 있습니다({ref}). 다른 외장 GPU를 선택하거나 가상 머신을 VMware SVGA로 전환하세요.",
+    "$params": [
+      "ref"
+    ]
+  },
+  "doctor.gpu.warn.amd_rdna2": {
+    "message": "이 AMD GPU는 Windows에서 장치 연결이 끊기는 문제가 보고되었습니다({ref}). 멈춤이 발생하면 드라이버를 업데이트하거나 임시로 VMware SVGA를 사용하세요.",
+    "$params": [
+      "ref"
+    ]
+  },
+  "doctor.gpu.err.vulkan_too_old": {
+    "message": "현재 Vulkan 버전({ver})이 최소 요구 버전 1.3보다 낮습니다. GPU 드라이버를 업데이트하거나 VMware SVGA를 사용하세요.",
+    "$params": [
+      "ver"
+    ]
+  },
+  "doctor.gpu.err.missing_ext": {
+    "message": "필수 Vulkan 확장({ext})이 없습니다. GPU 드라이버를 업데이트하거나 VMware SVGA를 사용하세요.",
+    "$params": [
+      "ext"
+    ]
+  },
   "doctor.gpu.err.vulkan_cpu": "소프트웨어 Vulkan은 vGPU 가속을 지원하지 않습니다. VMware SVGA를 사용하세요.",
   "err.gpu_device_lost": "호스트 Vulkan GPU 연결이 끊겼습니다(ERROR_DEVICE_LOST). GPU 드라이버를 업데이트하세요. AMD Vega/Polaris에서 문제가 발생하면 다른 외장 GPU를 선택하거나 가상 머신 설정에서 VMware SVGA를 선택하세요.",
   "err.gpu_vulkan_floor": "호스트 GPU가 Reims vGPU의 Vulkan 1.3 요구 사항을 충족하지 않습니다. GPU 드라이버를 업데이트하거나 가상 머신 설정에서 VMware SVGA(소프트웨어 렌더링)를 선택하세요.",
-  "compat.gpu_icd_rebound": "GPU의 Vulkan ICD 경로를 {old}에서 {new}(으)로 변경했습니다.",
-  "err.gpu_icd_stale": "선택한 GPU의 Vulkan ICD 파일({path})이 없습니다. 설정 → 그래픽 및 디스플레이에서 GPU를 다시 선택하거나 ‘자동’을 선택하세요.",
+  "compat.gpu_icd_rebound": {
+    "message": "GPU의 Vulkan ICD 경로를 {old}에서 {new}(으)로 변경했습니다.",
+    "$params": [
+      "old",
+      "new"
+    ]
+  },
+  "err.gpu_icd_stale": {
+    "message": "선택한 GPU의 Vulkan ICD 파일({path})이 없습니다. 설정 → 그래픽 및 디스플레이에서 GPU를 다시 선택하거나 ‘자동’을 선택하세요.",
+    "$params": [
+      "path"
+    ]
+  },
   "doctor.runtime": "포터블 런타임",
   "doctor.runtime.none": "설치 안 됨 (`reims-go runtime install <archive>` 실행)",
-  "doctor.runtime.active": "사용 중: {commit} ({dir})",
+  "doctor.runtime.active": {
+    "message": "사용 중: {commit} ({dir})",
+    "$params": [
+      "commit",
+      "dir"
+    ]
+  },
   "doctor.cow_chain": "CoW 원본 디스크 체인 검사",
-  "doctor.cow_chain.item": "{vm} 시스템 디스크의 CoW 체인이 {depth}단계입니다(기준 {warn}단계 이상). 작은 파일을 읽는 속도가 느려질 수 있습니다. 이미지를 하나로 합치거나 기본 이미지에서 다시 복제하세요.",
-  "doctor.cow_chain.broken": "{vm} 시스템 디스크의 CoW 체인에서 상위 이미지를 찾을 수 없습니다({depth}단계, {path}).",
-  "runtime.installed": "포터블 런타임 설치 완료: {commit} → {dir}",
-  "runtime.activated": "활성 런타임을 변경했습니다. 현재 버전: {commit}",
-  "runtime.removed": "런타임 {commit}을 삭제했습니다({dir}).",
-  "runtime.remove_active": "사용 중인 런타임 “{commit}”을 삭제하려면 먼저 다른 버전을 활성화하세요.",
-  "runtime.remove_in_use": "실행 중인 가상 머신이 런타임 “{commit}”을 사용 중입니다. 가상 머신을 종료한 뒤 다시 시도하세요.",
+  "doctor.cow_chain.item": {
+    "message": "{vm} 시스템 디스크의 CoW 체인이 {depth}단계입니다(기준 {warn}단계 이상). 작은 파일을 읽는 속도가 느려질 수 있습니다. 이미지를 하나로 합치거나 기본 이미지에서 다시 복제하세요.",
+    "$params": [
+      "vm",
+      "depth",
+      "warn"
+    ]
+  },
+  "doctor.cow_chain.broken": {
+    "message": "{vm} 시스템 디스크의 CoW 체인에서 상위 이미지를 찾을 수 없습니다({depth}단계, {path}).",
+    "$params": [
+      "vm",
+      "depth",
+      "path"
+    ]
+  },
+  "runtime.installed": {
+    "message": "포터블 런타임 설치 완료: {commit} → {dir}",
+    "$params": [
+      "commit",
+      "dir"
+    ]
+  },
+  "runtime.activated": {
+    "message": "활성 런타임을 변경했습니다. 현재 버전: {commit}",
+    "$params": [
+      "commit"
+    ]
+  },
+  "runtime.removed": {
+    "message": "런타임 {commit}을 삭제했습니다({dir}).",
+    "$params": [
+      "commit",
+      "dir"
+    ]
+  },
+  "runtime.remove_active": {
+    "message": "사용 중인 런타임 “{commit}”을 삭제하려면 먼저 다른 버전을 활성화하세요.",
+    "$params": [
+      "commit"
+    ]
+  },
+  "runtime.remove_in_use": {
+    "message": "실행 중인 가상 머신이 런타임 “{commit}”을 사용 중입니다. 가상 머신을 종료한 뒤 다시 시도하세요.",
+    "$params": [
+      "commit"
+    ]
+  },
   "runtime.empty": "설치된 포터블 런타임이 없습니다.",
   "runtime.install_in_use": "이 런타임을 사용 중인 가상 머신을 종료한 뒤 가져오기를 다시 시도하세요",
-  "runtime.not_found": "런타임 “{name}”을 찾을 수 없습니다.",
+  "runtime.installed_not_activated": {
+    "message": "런타임 {commit}이 설치되었습니다. 활성화를 다시 시도하려면 ‘활성화’를 선택하세요.",
+    "$params": [
+      "commit"
+    ]
+  },
+  "runtime.not_found": {
+    "message": "런타임 “{name}”을 찾을 수 없습니다.",
+    "$params": [
+      "name"
+    ]
+  },
   "vm.empty": "가상 머신이 없습니다.",
-  "vm.typed": "{count, plural, other {키 #개를 입력했습니다.}}",
-  "vm.already_running": "{name} 가상 머신이 이미 실행 중입니다",
-  "vm.resize.stop_first": "디스크 크기를 변경하려면 먼저 {name} 가상 머신을 종료하세요",
-  "vm.resize.done": "{name} 디스크를 {before, number, .0} GB에서 {after, number, .0} GB로 확장했습니다.\nAPFS도 확장하려면 macOS 터미널에서 다음 명령을 실행하세요.\n  {cmd}",
-  "vm.compact.stop_first": "디스크 공간을 회수하려면 먼저 {name} 가상 머신을 종료하세요",
-  "vm.compact.done": "{name}: 디스크 사용량 {before, number, .2} GB → {after, number, .2} GB ({saved, number, .2} GB 회수)",
+  "vm.typed": {
+    "message": "{count, plural, other {키 #개를 입력했습니다.}}",
+    "$params": [
+      "count"
+    ]
+  },
+  "vm.already_running": {
+    "message": "{name} 가상 머신이 이미 실행 중입니다",
+    "$params": [
+      "name"
+    ]
+  },
+  "vm.resize.done": {
+    "message": "{name} 디스크를 {before, number, .0} GB에서 {after, number, .0} GB로 확장했습니다.\nAPFS도 확장하려면 macOS 터미널에서 다음 명령을 실행하세요.\n  {cmd}",
+    "$params": [
+      "name",
+      "before",
+      "after",
+      "cmd"
+    ]
+  },
+  "vm.compact.done": {
+    "message": "{name}: 디스크 사용량 {before, number, .2} GB → {after, number, .2} GB ({saved, number, .2} GB 회수)",
+    "$params": [
+      "name",
+      "before",
+      "after",
+      "saved"
+    ]
+  },
   "vm.install_guide.title": "macOS 설치 순서 (복구 화면)",
   "vm.install_guide.step1": "1. ‘디스크 유틸리티’에서 ‘QEMU HARDDISK Media’를 선택하고 ‘지우기’를 눌러 APFS로 포맷하세요.",
   "vm.install_guide.step2": "2. 복구 창으로 돌아가 ‘macOS 다시 설치’를 선택하고 방금 지운 디스크에 설치하세요. 설치 중 몇 차례 재시동됩니다.",
-  "vm.install_guide.step3": "3. 설정 지원이 나타나면 `reims-go vm eject {name}` 명령을 실행하거나 ‘복구 모드 종료’를 선택하세요. 다음 시작 시 설치 이미지가 분리됩니다.",
+  "vm.install_guide.step3": {
+    "message": "3. 설정 지원이 나타나면 `reims-go vm eject {name}` 명령을 실행하거나 ‘복구 모드 종료’를 선택하세요. 다음 시작 시 설치 이미지가 분리됩니다.",
+    "$params": [
+      "name"
+    ]
+  },
   "err.runtime_not_installed": "활성 포터블 런타임이 없습니다. 먼저 `reims-go runtime install <archive>` 명령을 실행하세요.",
+  "err.qemu_aslr.cancelled": "QEMU ASLR 설정을 적용하기 전에 Windows 권한 승인이 취소되었습니다.",
+  "err.qemu_aslr.image_policy": "Windows에 qemu-system-x86_64.exe 전체에 적용되는 규칙이 있어 이 런타임의 ASLR 규칙을 건너뛰었습니다. Windows 보안의 Exploit Protection → 프로그램 설정에서 QEMU의 ASLR을 관리하세요.",
+  "err.runtime_changed": "작업 중 선택한 런타임이 변경되었습니다. 현재 선택한 런타임으로 다시 시도하세요.",
+  "runtime.qemu_aslr.warning": "QEMU ASLR 설정을 확인하지 못한 상태로 시작합니다. 다시 시도하려면 엔진 화면에서 ASLR을 껐다가 켜세요.",
   "err.macos.disabled": "macOS 가상 머신 지원이 꺼져 있습니다. 먼저 플러그인 화면에서 켜세요.",
   "err.vm_not_running": "가상 머신 {name}이 실행 중이 아닙니다.",
+  "err.computer_use.disabled": "가상 머신 상호작용이 꺼져 있습니다. 플러그인 화면에서 켠 뒤 다시 시도하세요.",
+  "err.computer_use.unavailable": "현재 가상 머신 상호작용 서비스를 사용할 수 없습니다.",
+  "err.computer_use.unsupported_driver": "선택한 가상 머신 드라이버는 가상 머신 상호작용을 지원하지 않습니다.",
+  "err.computer_use.vm_not_running": "가상 머신 {name}이 실행 중이 아닙니다.",
+  "err.computer_use.phase_confirmation": "가상 머신 {name}이 {phase} 단계에 있습니다. 계속하려면 Reims-Go에서 확인하세요.",
+  "err.computer_use.phase.installer": "설치",
+  "err.computer_use.phase.recovery": "복구 모드",
+  "err.computer_use.access_disabled": "플러그인 설정에서 가상 머신 {name}의 MCP 접근이 꺼져 있습니다.",
+  "err.computer_use.not_owned": "가상 머신 {name}은 MCP가 만든 임시 복제본이 아닙니다.",
+  "err.computer_use.secret_missing": "이 가상 머신에 저장된 로그인 암호가 없어 자동으로 입력할 수 없습니다. Reims-Go의 MCP 서비스 설정에서 macOS 로그인 암호를 입력한 뒤 다시 시도하세요.",
+  "err.computer_use.restore_confirmation": "가상 머신 {name}의 스냅샷을 복원하려면 먼저 Reims-Go에서 확인하세요.",
   "err.fullscreen_vmware_svga": "{name}의 QEMU 창에서 Ctrl+Alt+F를 눌러 전체 화면을 전환하세요.",
+  "err.app_window_unavailable": "앱 개별 창은 Windows에서 실행 중인 macOS 가상 머신에서 사용할 수 있습니다.",
+  "err.app_window_disabled": "플러그인에서 macOS 앱 개별 창을 켠 뒤 다시 시도하세요.",
+  "err.app_window_guest_tools": "{name}에서 Guest Tools를 연결한 뒤 다시 시도하세요.",
+  "err.app_window_guest_tools_update": "{name}에서 Guest Tools를 업데이트한 뒤 다시 시도하세요.",
+  "err.app_window_open": "현재 열려 있는 개별 앱 창을 먼저 닫으세요.",
+  "err.app_window_pointer": "{name}에서 USB 태블릿을 켠 뒤 다시 시도하세요.",
+  "err.app_window_no_window": "{name}에서 단일 디스플레이 데스크톱을 사용하고 앱을 맨 앞에 연 뒤 다시 시도하세요.",
+  "err.app_window_capture": "{name}의 앱 창을 캡처할 수 없습니다.",
+  "tray.notify.app_window_paste_retry": "클립보드 동기화 중입니다. 잠시 후 다시 붙여넣으세요.",
   "err.vm_window_not_found": "{name}의 디스플레이 창을 찾을 수 없습니다.",
   "err.fullscreen_failed": "{name}의 전체 화면을 전환할 수 없습니다.",
   "err.guest_tools_disabled": "플러그인 화면에서 Guest Tools 전송 기능을 켜면 클립보드, 공유 폴더 및 잠자기 방지를 사용할 수 있습니다.",
@@ -167,51 +330,202 @@
   "err.update_no_sums": "이 릴리스에 다운로드를 검증할 SHA256SUMS.txt가 없어 업데이트를 중단했습니다",
   "err.update_not_ready": "먼저 업데이트를 다운로드하세요",
   "err.update_changed": "다운로드한 업데이트 파일이 변경되었습니다. 다시 다운로드하세요.",
-  "err.update_not_writable": "Reims-Go 실행 폴더({dir})에 쓸 수 없습니다. 쓰기 가능한 위치로 옮기거나 릴리스 페이지에서 업데이트하세요.",
+  "err.update_not_writable": {
+    "message": "Reims-Go 실행 폴더({dir})에 쓸 수 없습니다. 쓰기 가능한 위치로 옮기거나 릴리스 페이지에서 업데이트하세요.",
+    "$params": [
+      "dir"
+    ]
+  },
   "err.update_relaunch": "새 버전을 설치했지만 앱이 다시 열리지 않았습니다. Reims-Go를 다시 실행하세요.",
-  "err.commit_memory": "시작할 메모리가 부족합니다. 이 가상 머신에는 총 {need, number, .0} GB(게스트 메모리 {mem, number, .0} GB + 오버헤드)가 필요하지만 Windows는 페이지 파일 확장을 포함해 최대 {avail, number, .1} GB만 추가 커밋할 수 있습니다. 다른 프로그램을 닫거나 메모리를 {rec, number, .0} GB로 설정하세요.",
+  "err.commit_memory": {
+    "message": "시작할 메모리가 부족합니다. 이 가상 머신에는 총 {need, number, .0} GB(게스트 메모리 {mem, number, .0} GB + 오버헤드)가 필요하지만 Windows는 페이지 파일 확장을 포함해 최대 {avail, number, .1} GB만 추가 커밋할 수 있습니다. 다른 프로그램을 닫거나 메모리를 {rec, number, .0} GB로 설정하세요.",
+    "$params": [
+      "need",
+      "mem",
+      "avail",
+      "rec"
+    ]
+  },
   "err.whpx_missing": "Windows 하이퍼바이저 플랫폼(WHPX)이 꺼져 있습니다. 엔진 화면에서 WHPX를 켠 뒤 Windows를 다시 시작하고 가상 머신을 실행하세요.",
   "err.whpx_no_hypervisor": "Windows 하이퍼바이저가 실행 중이지 않습니다. 디스크 여유 공간과 무관합니다. BIOS에서 Intel VT-x 또는 AMD SVM을 켜고 엔진 화면에서 WHPX를 활성화하세요. 관리자 권한으로 `bcdedit /set hypervisorlaunchtype auto` 명령을 실행한 뒤 Windows를 다시 시작하세요.",
   "err.whpx_unsupported": "이 운영체제는 Windows 하이퍼바이저 플랫폼(WHPX)을 지원하지 않습니다. Windows 10 버전 1803 이상이 필요합니다.",
   "vmstart.nested_vmx.invalid": "중첩 가상화 설정을 읽을 수 없어 기본 CPU 설정으로 시작합니다.",
   "vmstart.nested_vmx.unavailable": "현재 Windows 호스트 및 인터럽트 컨트롤러 설정에서는 중첩 가상화를 사용할 수 없습니다.",
-  "installer.paused": "일시 중지했습니다. `reims-go installer download {ver}` 명령을 다시 실행하면 이어서 받습니다.",
-  "installer.done": "오프라인 설치 이미지 준비 완료: macOS {ver} → {path}",
+  "installer.paused": {
+    "message": "일시 중지했습니다. `reims-go installer download {ver}` 명령을 다시 실행하면 이어서 받습니다.",
+    "$params": [
+      "ver"
+    ]
+  },
+  "installer.done": {
+    "message": "오프라인 설치 이미지 준비 완료: macOS {ver} → {path}",
+    "$params": [
+      "ver",
+      "path"
+    ]
+  },
   "installer.cached.empty": "아직 다운로드한 설치 이미지가 없습니다.",
-  "installer.cached.total": "{size} 사용 중 (폴더: {dir})",
+  "installer.cached.total": {
+    "message": "{size} 사용 중 (폴더: {dir})",
+    "$params": [
+      "size",
+      "dir"
+    ]
+  },
   "installer.partial": "(다운로드 미완료)",
   "runtime.remote.empty": "이 채널에 배포된 런타임이 없습니다. 알파 빌드를 보려면 --alpha를 추가하세요.",
-  "runtime.remote.downloading": "런타임 {commit} 다운로드 중 ({channel}, {size})",
+  "runtime.remote.downloading": {
+    "message": "런타임 {commit} 다운로드 중 ({channel}, {size})",
+    "$params": [
+      "commit",
+      "channel",
+      "size"
+    ]
+  },
   "runtime.remote.paused": "일시 중지했습니다. 같은 명령을 다시 실행하면 이어서 받습니다.",
-  "plugin.installed": "{id}@{ver} 설치 완료 (신뢰 수준={trust}, 등급={tier})",
-  "plugin.needs_approval": "고위험 권한 승인이 필요합니다. 다음 명령을 실행하세요: reims-go plugin enable --approve-high-risk {id}",
-  "plugin.linked": "개발용 플러그인 {id}@{ver} 연결 완료 → {dir}",
-  "plugin.enabled": "{id} 플러그인을 켰습니다",
-  "plugin.disabled": "{id} 플러그인을 껐습니다",
-  "plugin.removed": "{id} 플러그인을 제거했습니다 (데이터 삭제={purge})",
-  "plugin.not_found": "플러그인을 찾을 수 없습니다. ID: {id}",
-  "plugin.target_not_found": "“{target}”에 해당하는 플러그인이나 폴더를 찾을 수 없습니다.",
+  "plugin.installed": {
+    "message": "{id}@{ver} 설치 완료 (신뢰 수준={trust}, 등급={tier})",
+    "$params": [
+      "id",
+      "ver",
+      "trust",
+      "tier"
+    ]
+  },
+  "plugin.needs_approval": {
+    "message": "고위험 권한 승인이 필요합니다. 다음 명령을 실행하세요: reims-go plugin enable --approve-high-risk {id}",
+    "$params": [
+      "id"
+    ]
+  },
+  "plugin.linked": {
+    "message": "개발용 플러그인 {id}@{ver} 연결 완료 → {dir}",
+    "$params": [
+      "id",
+      "ver",
+      "dir"
+    ]
+  },
+  "plugin.enabled": {
+    "message": "{id} 플러그인을 켰습니다",
+    "$params": [
+      "id"
+    ]
+  },
+  "plugin.disabled": {
+    "message": "{id} 플러그인을 껐습니다",
+    "$params": [
+      "id"
+    ]
+  },
+  "plugin.removed": {
+    "message": "{id} 플러그인을 제거했습니다 (데이터 삭제={purge})",
+    "$params": [
+      "id",
+      "purge"
+    ]
+  },
+  "plugin.not_found": {
+    "message": "플러그인을 찾을 수 없습니다. ID: {id}",
+    "$params": [
+      "id"
+    ]
+  },
+  "plugin.target_not_found": {
+    "message": "“{target}”에 해당하는 플러그인이나 폴더를 찾을 수 없습니다.",
+    "$params": [
+      "target"
+    ]
+  },
   "plugin.doctor.errors": "플러그인 진단에서 오류를 발견했습니다",
-  "plugin.packed": "{id}@{ver} 패키지를 만들었습니다. 저장 위치: {path}",
+  "plugin.packed": {
+    "message": "{id}@{ver} 패키지를 만들었습니다. 저장 위치: {path}",
+    "$params": [
+      "id",
+      "ver",
+      "path"
+    ]
+  },
   "plugin.market.stale_warn": "온라인 플러그인 마켓에 연결할 수 없어 저장된 목록 또는 내장 목록을 사용합니다.",
   "plugin.market.empty": "마켓 목록에 일치하는 플러그인이 없습니다.",
   "plugin.market.up_to_date": "설치한 플러그인이 모두 최신 버전입니다.",
   "setup.err.empty": "폴더를 선택하세요",
-  "setup.err.not_abs": "절대 경로를 입력하세요. 입력한 경로: {dir}",
+  "setup.err.not_abs": {
+    "message": "절대 경로를 입력하세요. 입력한 경로: {dir}",
+    "$params": [
+      "dir"
+    ]
+  },
   "setup.err.whole_drive": "드라이브 안의 폴더를 선택하세요",
   "setup.err.comma": "폴더 경로에는 쉼표(,)를 사용할 수 없습니다",
-  "setup.err.is_file": "폴더를 선택하세요. 입력한 경로는 파일입니다: {dir}",
+  "setup.err.is_file": {
+    "message": "폴더를 선택하세요. 입력한 경로는 파일입니다: {dir}",
+    "$params": [
+      "dir"
+    ]
+  },
   "validate.invalid_name": "가상 머신 이름은 영문자나 숫자로 시작해야 합니다. 영문자, 숫자, 마침표(.), 밑줄(_), 하이픈(-)만 사용할 수 있습니다.",
-  "validate.name_taken": "이름이 {name}인 가상 머신이 이미 있습니다",
+  "validate.name_taken": {
+    "message": "이름이 {name}인 가상 머신이 이미 있습니다",
+    "$params": [
+      "name"
+    ]
+  },
+  "validate.default_dir_not_empty": {
+    "message": "기본 폴더 {dir}이 비어 있지 않습니다. 다른 이름을 사용하거나 빈 폴더를 선택하세요. 이 폴더를 사용하려면 먼저 비우세요.",
+    "$params": [
+      "dir"
+    ]
+  },
+  "validate.dir_not_empty": {
+    "message": "대상 폴더 {dir}이 비어 있지 않습니다. 새 폴더 또는 빈 폴더를 선택하세요.",
+    "$params": [
+      "dir"
+    ]
+  },
+  "validate.dir_not_directory": {
+    "message": "대상 경로 {dir}은 폴더가 아닙니다. 새 폴더 또는 빈 폴더를 선택하세요.",
+    "$params": [
+      "dir"
+    ]
+  },
+  "validate.dir_inaccessible": {
+    "message": "대상 폴더 {dir}에 접근할 수 없습니다. 권한을 확인하거나 다른 폴더를 선택하세요.",
+    "$params": [
+      "dir"
+    ]
+  },
   "validate.missing_name": "가상 머신 이름을 입력하세요",
-  "validate.invalid_cpus": "vCPU 수는 1~{max} 사이로 설정하세요",
+  "validate.invalid_cpus": {
+    "message": "vCPU 수는 1~{max} 사이로 설정하세요",
+    "$params": [
+      "max"
+    ]
+  },
   "validate.invalid_memory": "메모리는 2G 이상으로 설정하세요 (예: 8G, 16G)",
-  "validate.memory_exceeds_host": "설정한 메모리 {mem, number, .0}G가 호스트의 안전 한도를 초과합니다. 호스트 총 메모리는 {host, number, .1} GB입니다.",
-  "validate.memory_exceeds_commit": "설정한 메모리 {mem, number, .0}G가 Windows의 커밋 한도(페이지 파일 최대 확장 포함 {limit, number, .1} GB)를 초과합니다. {rec, number, .0}G 이하로 설정하세요.",
+  "validate.memory_exceeds_host": {
+    "message": "설정한 메모리 {mem, number, .0}G가 호스트의 안전 한도를 초과합니다. 호스트 총 메모리는 {host, number, .1} GB입니다.",
+    "$params": [
+      "mem",
+      "host"
+    ]
+  },
+  "validate.memory_exceeds_commit": {
+    "message": "설정한 메모리 {mem, number, .0}G가 Windows의 커밋 한도(페이지 파일 최대 확장 포함 {limit, number, .1} GB)를 초과합니다. {rec, number, .0}G 이하로 설정하세요.",
+    "$params": [
+      "mem",
+      "limit",
+      "rec"
+    ]
+  },
   "validate.missing_release": "오프라인으로 설치할 macOS 버전을 선택하세요",
   "validate.invalid_disk_size": "새 디스크는 32G 이상이어야 합니다. 권장 크기는 128G입니다.",
   "validate.disk_not_found": "선택한 디스크 이미지 파일이 없습니다",
+  "validate.raw_disk_in_place_only": "Windows 물리 디스크나 파티션은 원래 위치에서 직접 연결해야 합니다.",
+  "validate.raw_disk_requires_runtime": "현재 런타임은 Windows 물리 디스크 직접 연결을 지원하지 않습니다. 런타임을 업데이트하세요.",
   "validate.invalid_disk_controller": "디스크 컨트롤러는 nvme, ahci 또는 virtio여야 합니다",
+  "validate.invalid_disk_cache": "디스크 캐시 모드는 default, writeback, none, unsafe 중 하나여야 합니다.",
+  "validate.disk_cache_requires_runtime": "현재 런타임은 --disk-cache 옵션을 지원하지 않습니다. 런타임을 업데이트하세요.",
   "validate.installer_not_found": "선택한 설치 이미지 파일이 없습니다",
   "validate.gpu_icd_not_found": "선택한 Vulkan ICD JSON 파일이 없습니다",
   "validate.invalid_resolution": "해상도는 너비x높이 형식으로 입력하세요 (예: 1920x1080)",
@@ -219,11 +533,22 @@
   "validate.invalid_ssh_port": "SSH 포트는 0~65535 사이로 설정하세요",
   "validate.graphics_requires_stop": "그래픽 장치 유형을 변경하려면 가상 머신을 종료하세요. OpenCore를 다시 빌드해야 합니다.",
   "validate.eject_before_controller_change": "디스크 컨트롤러를 변경하기 전에 macOS 설치 이미지를 꺼내세요",
-  "validate.invalid_audio_backend": "지원하지 않는 오디오 백엔드입니다: “{backend}”",
-  "tray.running.one": "Reims-Go — 가상 머신 1대 실행 중",
-  "tray.running.many": "Reims-Go — 가상 머신 {count}대 실행 중",
-  "tray.running": "{count, plural, other {Reims-Go — 가상 머신 #대 실행 중}}",
-  "tray.menu.show": "Reims-Go 표시(&S)",
+  "validate.invalid_audio_backend": {
+    "message": "지원하지 않는 오디오 백엔드입니다: “{backend}”",
+    "$params": [
+      "backend"
+    ]
+  },
+  "tray.running": {
+    "message": "{count, plural, other {Reims-Go — 가상 머신 #대 실행 중}}",
+    "$params": [
+      "count"
+    ]
+  },
+  "tray.menu.show": {
+    "message": "Reims-Go 표시(&S)",
+    "$comment": "系统托盘默认菜单项：东亚使用括号后置助记键，西文使用前置 &"
+  },
   "tray.menu.new_vm": "새 가상 머신(&N)…",
   "tray.menu.quit": "Reims-Go 끝내기(&Q)",
   "tray.menu.start": "시작(&S)",
@@ -248,17 +573,61 @@
   "tray.state.resuming": "다시 시작하는 중…",
   "tray.state.broken": "설정 손상",
   "tray.state.unknown": "알 수 없음",
-  "tray.notify.start_fail": "{name} 가상 머신을 시작하지 못했습니다.",
-  "tray.notify.suspend_fail": "{name}을 일시 중단할 수 없습니다.",
-  "tray.notify.resume_fail": "{name}을 다시 시작할 수 없습니다.",
-  "tray.notify.discard_suspend_fail": "{name}의 저장된 상태를 삭제할 수 없습니다.",
-  "tray.notify.stop_fail": "{name} 가상 머신을 종료하지 못했습니다.",
-  "tray.notify.force_stop_fail": "{name} 가상 머신을 강제 종료하지 못했습니다.",
-  "tray.notify.restart_fail": "{name} 가상 머신을 다시 시작하지 못했습니다.",
-  "tray.notify.focus_fail": "{name} 가상 머신의 창을 찾지 못했습니다.",
-  "tray.notify.fullscreen_fail": "{name}의 전체 화면을 전환할 수 없습니다.",
+  "tray.notify.start_fail": {
+    "message": "{name} 가상 머신을 시작하지 못했습니다.",
+    "$params": [
+      "name"
+    ]
+  },
+  "tray.notify.suspend_fail": {
+    "message": "{name}을 일시 중단할 수 없습니다.",
+    "$params": [
+      "name"
+    ]
+  },
+  "tray.notify.resume_fail": {
+    "message": "{name}을 다시 시작할 수 없습니다.",
+    "$params": [
+      "name"
+    ]
+  },
+  "tray.notify.stop_fail": {
+    "message": "{name} 가상 머신을 종료하지 못했습니다.",
+    "$params": [
+      "name"
+    ]
+  },
+  "tray.notify.force_stop_fail": {
+    "message": "{name} 가상 머신을 강제 종료하지 못했습니다.",
+    "$params": [
+      "name"
+    ]
+  },
+  "tray.notify.restart_fail": {
+    "message": "{name} 가상 머신을 다시 시작하지 못했습니다.",
+    "$params": [
+      "name"
+    ]
+  },
+  "tray.notify.focus_fail": {
+    "message": "{name} 가상 머신의 창을 찾지 못했습니다.",
+    "$params": [
+      "name"
+    ]
+  },
+  "tray.notify.fullscreen_fail": {
+    "message": "{name}의 전체 화면을 전환할 수 없습니다.",
+    "$params": [
+      "name"
+    ]
+  },
   "tray.notify.screenshot_ok": "스크린샷을 복사했습니다",
-  "tray.notify.screenshot_fail": "{name} 가상 머신의 스크린샷을 캡처하지 못했습니다.",
+  "tray.notify.screenshot_fail": {
+    "message": "{name} 가상 머신의 스크린샷을 캡처하지 못했습니다.",
+    "$params": [
+      "name"
+    ]
+  },
   "tray.notify.shared_fail": "공유 폴더를 열 수 없습니다",
   "guide.btn.fold": "접기",
   "guide.btn.back": "돌아가기",
@@ -267,8 +636,18 @@
   "guide.btn.continue": "계속",
   "guide.btn.done": "완료",
   "guide.compact.label": "설치 안내",
-  "guide.hint.release_input": "키보드와 마우스 입력 해제: {keys}",
-  "guide.jump.setup_assistant": "{setupAssistant} 화면이 보이면 복구 모드 종료",
+  "guide.hint.release_input": {
+    "message": "키보드와 마우스 입력 해제: {keys}",
+    "$params": [
+      "keys"
+    ]
+  },
+  "guide.jump.setup_assistant": {
+    "message": "{setupAssistant} 화면이 보이면 복구 모드 종료",
+    "$params": [
+      "setupAssistant"
+    ]
+  },
   "guide.stage.offline": "오프라인 설치",
   "guide.stage.online": "온라인 복구",
   "guide.stage.builtin": "내장 복구",
@@ -282,9 +661,20 @@
   "guide.boot.recovery.title": "복구 화면이 나타날 때까지 기다리기",
   "guide.boot.recovery.body": "Apple 로고와 진행 막대가 사라질 때까지 기다리세요. 언어 선택 화면이 나타나면 언어를 선택하고, 복구 유틸리티 목록이 표시되면 계속하세요.",
   "guide.boot.builtin.title": "부팅 메뉴에서 Recovery 선택",
-  "guide.boot.builtin.body": "OpenCore 부팅 메뉴에서 {recovery}를 선택하고 Return을 누르세요. 복구 유틸리티가 나타나면 계속하세요.",
+  "guide.boot.builtin.body": {
+    "message": "OpenCore 부팅 메뉴에서 {recovery}를 선택하고 Return을 누르세요. 복구 유틸리티가 나타나면 계속하세요.",
+    "$params": [
+      "recovery"
+    ]
+  },
   "guide.terminal.title": "복구 터미널 열기",
-  "guide.terminal.body": "메뉴 막대에서 {utilitiesTerminal}을 여세요. {reinstallMacOS}는 선택하지 마세요.",
+  "guide.terminal.body": {
+    "message": "메뉴 막대에서 {utilitiesTerminal}을 여세요. {reinstallMacOS}는 선택하지 마세요.",
+    "$params": [
+      "utilitiesTerminal",
+      "reinstallMacOS"
+    ]
+  },
   "guide.command.title": "설치 명령 입력",
   "guide.command.body": "‘명령 입력’을 누르면 터미널에 명령이 입력됩니다. 이 명령은 빈 디스크를 APFS로 포맷하고 설치를 시작합니다.",
   "guide.command.btn.type": "명령 입력",
@@ -292,18 +682,47 @@
   "guide.verify.title": "터미널에서 Enter 누르기",
   "guide.verify.body": "터미널에서 명령을 확인한 뒤 Enter 키를 누르세요. 디스크를 지울지 묻는다면 대상 디스크가 맞는지 확인하세요. 설치가 시작되면 계속하세요.",
   "guide.select_disk.title": "대상 디스크 선택",
-  "guide.select_disk.body": "빈 디스크를 사용하려면 {diskUtility}에서 {showAllDevices}를 선택하고 용량으로 QEMU 디스크를 찾으세요. 기존 APFS {volume}을 사용할 수도 있습니다.",
+  "guide.select_disk.body": {
+    "message": "빈 디스크를 사용하려면 {diskUtility}에서 {showAllDevices}를 선택하고 용량으로 QEMU 디스크를 찾으세요. 기존 APFS {volume}을 사용할 수도 있습니다.",
+    "$params": [
+      "diskUtility",
+      "showAllDevices",
+      "volume"
+    ]
+  },
   "guide.select_disk.btn.erase": "디스크 지우기",
   "guide.select_disk.btn.existing": "기존 APFS 볼륨 사용",
   "guide.format_disk.title": "빈 디스크 지우기",
-  "guide.format_disk.body": "빈 디스크에서 {erase}를 누르세요. 이름은 Macintosh HD, 포맷은 APFS, 설계는 ‘{guidMap}’을 선택하세요. 완료되면 ‘{diskUtilityPlain}’를 종료하세요.",
+  "guide.format_disk.body": {
+    "message": "빈 디스크에서 {erase}를 누르세요. 이름은 Macintosh HD, 포맷은 APFS, 설계는 ‘{guidMap}’을 선택하세요. 완료되면 ‘{diskUtilityPlain}’를 종료하세요.",
+    "$params": [
+      "erase",
+      "guidMap",
+      "diskUtilityPlain"
+    ]
+  },
   "guide.reinstall.title": "macOS 설치 시작",
-  "guide.reinstall.body": "복구 화면에서 {reinstallMacOS}를 선택하고 설치할 시스템 볼륨을 지정하세요. 진행 막대가 나타나면 다음 단계로 이동하세요.",
+  "guide.reinstall.body": {
+    "message": "복구 화면에서 {reinstallMacOS}를 선택하고 설치할 시스템 볼륨을 지정하세요. 진행 막대가 나타나면 다음 단계로 이동하세요.",
+    "$params": [
+      "reinstallMacOS"
+    ]
+  },
   "guide.wait_install.title": "설치 완료 기다리기",
-  "guide.wait_install.body": "진행 막대가 잠시 멈출 수 있으며 가상 머신이 여러 번 재시동됩니다. {setupAssistant} 또는 Apple 계정 화면이 나타나면 복구 모드를 종료하세요.",
+  "guide.wait_install.body": {
+    "message": "진행 막대가 잠시 멈출 수 있으며 가상 머신이 여러 번 재시동됩니다. {setupAssistant} 또는 Apple 계정 화면이 나타나면 복구 모드를 종료하세요.",
+    "$params": [
+      "setupAssistant"
+    ]
+  },
   "guide.btn.exit_recovery": "복구 모드 종료…",
   "guide.recover_menu.title": "복구 유틸리티 사용",
-  "guide.recover_menu.body": "여기서 {diskUtility} 등 복구 도구를 사용하거나, 인터넷 또는 로컬 설치 이미지로 macOS를 다시 설치할 수 있습니다.",
+  "guide.recover_menu.body": {
+    "message": "여기서 {diskUtility} 등 복구 도구를 사용하거나, 인터넷 또는 로컬 설치 이미지로 macOS를 다시 설치할 수 있습니다.",
+    "$params": [
+      "diskUtility"
+    ]
+  },
   "guide.recover_menu.btn.reinstall": "macOS 다시 설치",
   "guide.media_choice.title": "다시 설치할 소스 선택",
   "guide.media_choice.body": "온라인 재설치는 현재 복구 환경을 사용합니다. 로컬 이미지는 연결 후 가상 머신을 다시 시작해 부팅합니다.",
@@ -313,18 +732,33 @@
   "guide.confirm_image.body": "복구 작업을 마쳤는지 확인하세요. 계속하면 이미지를 연결하고 가상 머신을 다시 시작합니다.",
   "guide.btn.attach_restart": "연결 후 다시 시작",
   "guide.confirm_exit.title": "복구 모드를 종료하고 다시 시작할까요?",
-  "guide.confirm_exit.body": "설치 중이면 뒤로 돌아가 기다리세요. 확인하면 복구 모드를 종료하고 네트워크를 켠 뒤 “{name}”을 다시 시작합니다.",
+  "guide.confirm_exit.body": {
+    "message": "설치 중이면 뒤로 돌아가 기다리세요. 확인하면 복구 모드를 종료하고 네트워크를 켠 뒤 “{name}”을 다시 시작합니다.",
+    "$params": [
+      "name"
+    ]
+  },
   "guide.confirm_exit.btn": "종료 후 다시 시작",
   "guide.restart_pending.title": "가상 머신 다시 시작",
   "guide.restart_pending.body": "설정을 변경했습니다. 가상 머신을 다시 시작하면 적용됩니다.",
   "guide.restart_pending.btn": "다시 시작",
   "guide.setup.region.title": "지역 및 키보드 선택",
-  "guide.setup.region.body": "macOS가 시작되면 ‘{setupAssistantPlain}’에서 국가 또는 지역, 언어와 키보드를 선택하세요.",
+  "guide.setup.region.body": {
+    "message": "macOS가 시작되면 ‘{setupAssistantPlain}’에서 국가 또는 지역, 언어와 키보드를 선택하세요.",
+    "$params": [
+      "setupAssistantPlain"
+    ]
+  },
   "guide.setup.btn.at_desktop": "이미 데스크탑이 보입니다",
   "guide.setup.network.title": "이더넷 연결",
   "guide.setup.network.body": "네트워크가 활성화되었습니다. 연결 방식을 물으면 가상 이더넷을 선택하세요. 이미 연결되어 있으면 계속하세요.",
   "guide.setup.account.title": "Apple 계정 로그인",
-  "guide.setup.account.body": "Apple 계정으로 로그인하거나 {otherSignInLater}를 선택하세요.",
+  "guide.setup.account.body": {
+    "message": "Apple 계정으로 로그인하거나 {otherSignInLater}를 선택하세요.",
+    "$params": [
+      "otherSignInLater"
+    ]
+  },
   "guide.setup.user.title": "로컬 계정 만들기",
   "guide.setup.user.body": "로컬 사용자 이름과 암호를 입력하세요. 다시 설치한 뒤 기존 계정이 유지되었다면 그 계정으로 로그인하세요.",
   "guide.setup.prefs.title": "나머지 설정 마치기",
@@ -336,11 +770,21 @@
   "guide.confirm_tools.title": "Guest Tools를 연결하고 다시 시작할까요?",
   "guide.confirm_tools.body": "먼저 작업 중인 파일을 저장하세요. 계속하면 REIMSTOOLS 디스크를 연결하고 가상 머신을 다시 시작합니다.",
   "guide.tools_terminal.title": "macOS에서 터미널 열기",
-  "guide.tools_terminal.body": "{appsUtilitiesTerminal}을 연 뒤 아래 버튼을 눌러 명령을 입력하세요.",
+  "guide.tools_terminal.body": {
+    "message": "{appsUtilitiesTerminal}을 연 뒤 아래 버튼을 눌러 명령을 입력하세요.",
+    "$params": [
+      "appsUtilitiesTerminal"
+    ]
+  },
   "guide.tools_verify.title": "Guest Tools 설치 마치기",
   "guide.tools_verify.body": "터미널에서 명령을 확인한 뒤 Enter 키를 누르고 화면의 안내에 따라 설치를 마치세요.",
   "guide.restored.title": "시스템 디스크에서 계속",
-  "guide.restored.body": "평소처럼 macOS에 로그인하세요. ‘{setupAssistantPlain}’가 나타나면 안내에 따라 계속하세요.",
+  "guide.restored.body": {
+    "message": "평소처럼 macOS에 로그인하세요. ‘{setupAssistantPlain}’가 나타나면 안내에 따라 계속하세요.",
+    "$params": [
+      "setupAssistantPlain"
+    ]
+  },
   "guide.restored.btn.guide": "설정 지원 안내 열기",
   "guide.failed.title": "단계를 완료할 수 없습니다",
   "guide.working.typing.title": "명령 입력 중",
@@ -349,36 +793,147 @@
   "guide.working.restarting.body": "가상 머신 창이 다시 열릴 때까지 기다리세요…",
   "guide.picker.title": "macOS 설치 이미지 선택",
   "guide.picker.filter": "설치 이미지",
-  "guide.err.instance_changed": "실행 중인 {name} 가상 머신의 인스턴스가 변경되었습니다.",
-  "guide.err.restart_failed": "가상 머신을 다시 시작하지 못했습니다: {name}",
+  "guide.err.instance_changed": {
+    "message": "실행 중인 {name} 가상 머신의 인스턴스가 변경되었습니다.",
+    "$params": [
+      "name"
+    ]
+  },
+  "guide.err.restart_failed": {
+    "message": "가상 머신을 다시 시작하지 못했습니다: {name}",
+    "$params": [
+      "name"
+    ]
+  },
   "monitor.exited": "[상태] 가상 머신 프로세스가 종료되었습니다.",
   "monitor.stall_warn": "[경고] 90초 동안 CPU와 디스크 활동이 거의 없습니다. 부팅 또는 재시동 중에 멈췄을 수 있습니다. QEMU 로그를 확인하거나 다음 부팅 시 Win+V를 길게 눌러 커널 출력을 확인하세요.",
   "monitor.serial.boot": "[부팅] UEFI에서 OpenCore 부트로더를 시작하는 중",
   "monitor.serial.xnu": "[부팅] OpenCore가 macOS 커널로 제어를 넘겼습니다. 시스템과 드라이버를 불러오는 중입니다.",
-  "monitor.qemu.gpu": "[GPU] vGPU 초기화 완료: {device}",
+  "monitor.qemu.gpu": {
+    "message": "[GPU] vGPU 초기화 완료: {device}",
+    "$params": [
+      "device"
+    ]
+  },
   "monitor.qemu.window": "[화면] 가상 머신 창이 열렸습니다.",
   "monitor.qemu.reset": "[그래픽] vGPU 장치가 초기화되었습니다.",
   "monitor.qemu.ring_full": "[GPU] 그래픽 작업 완료 대기열이 잠시 멈췄습니다. 디스크를 지우거나 대량으로 읽고 쓸 때 발생할 수 있습니다. 10~30초 동안 자동 복구를 기다리세요.",
-  "monitor.heartbeat.cpu": "[상태] 실행 중({dur}) · 디스크 {disk}{delta} · QEMU CPU {cpu, number, .0}%",
-  "monitor.heartbeat.nocpu": "[상태] 실행 중({dur}) · 디스크 {disk}{delta}",
+  "monitor.heartbeat.cpu": {
+    "message": "[상태] 실행 중({dur}) · 디스크 {disk}{delta} · QEMU CPU {cpu, number, .0}%",
+    "$params": [
+      "dur",
+      "disk",
+      "delta",
+      "cpu"
+    ]
+  },
+  "monitor.heartbeat.nocpu": {
+    "message": "[상태] 실행 중({dur}) · 디스크 {disk}{delta}",
+    "$params": [
+      "dur",
+      "disk",
+      "delta"
+    ]
+  },
   "monitor.start.on": "켬",
   "monitor.start.off": "끔",
-  "monitor.start.summary": "[시작] 런타임 {rt} · vCPU {cpus}개 / {mem} (커밋 여유 {avail, number, .1} GB) · 그래픽 {gfx} · 디스크 {disk} · irqchip={irq} · 코어 할당={pin} · Windows 10 재시동 호환 모드={cold}",
-  "vmstart.compat.nested_virt": "[호환성] 호스트가 중첩 가상화 속성을 거부해({code}) kernel-irqchip=off를 자동 적용했습니다.",
-  "vmstart.pin.skipped": "[CPU] 가상 머신의 vCPU({vcpus}개)가 P 코어 스레드({pthreads}개)의 안전 여유를 넘습니다. 스핀락 대기를 피하기 위해 모든 호스트 CPU를 사용합니다.",
-  "vmstart.pin.non_lpe": "[CPU] 가상 머신의 vCPU({vcpus}개)가 P 코어 스레드({pthreads}개)보다 많습니다. QEMU(PID {pid})를 P+E 코어에 할당했습니다(코어 {cores}개, 논리 CPU {threads}개, 마스크 {mask}, 느린 LP-E 코어 {lpe}개 제외).",
-  "vmstart.pin.pcores": "[CPU] QEMU(PID {pid})를 P 코어 {cores}개에 할당했습니다(논리 CPU {threads}개, 마스크 {mask}, E/LP-E 코어 {excluded}개 제외).",
+  "monitor.start.summary": {
+    "message": "[시작] 런타임 {rt} · vCPU {cpus}개 / {mem} (커밋 여유 {avail, number, .1} GB) · 그래픽 {gfx} · 디스크 {disk} · irqchip={irq} · 코어 할당={pin} · Windows 10 재시동 호환 모드={cold}",
+    "$params": [
+      "rt",
+      "cpus",
+      "mem",
+      "avail",
+      "gfx",
+      "disk",
+      "irq",
+      "pin",
+      "cold"
+    ]
+  },
+  "vmstart.compat.nested_virt": {
+    "message": "[호환성] 호스트가 중첩 가상화 속성을 거부해({code}) kernel-irqchip=off를 자동 적용했습니다.",
+    "$params": [
+      "code"
+    ]
+  },
   "affinity.eco_suffix": ", EcoQoS 꺼짐",
-  "affinity.applied.pcores": "[CPU] QEMU(PID {pid})를 P 코어에 할당했습니다(논리 CPU {count}개, 마스크 {mask}{eco}).",
-  "affinity.applied.non_lpe": "[CPU] QEMU(PID {pid})를 P+E 코어에 할당했습니다(논리 CPU {count}개, LP-E 제외, 마스크 {mask}{eco}).",
-  "affinity.applied.custom": "[CPU] QEMU(PID {pid})를 지정한 코어에 할당했습니다(논리 CPU {count}개, 마스크 {mask}{eco}).",
-  "affinity.applied.all": "[CPU] QEMU(PID {pid})가 모든 CPU를 사용하도록 설정했습니다(논리 CPU {count}개, 마스크 {mask}{eco}).",
-  "affinity.skipped": "[CPU] vCPU {vcpus}개에 비해 P 코어 스레드 {pthreads}개의 여유가 부족해 자동 고정을 건너뛰었습니다. 모든 CPU를 사용합니다{eco}.",
-  "affinity.eco_only": "[CPU] QEMU(PID {pid})의 Windows EcoQoS 전력 제한을 해제했습니다(모든 CPU 사용).",
-  "affinity.summary.pcores": "P 코어(스레드 {count}개)",
-  "affinity.summary.non_lpe": "P+E(스레드 {count}개, LP-E 제외)",
-  "affinity.summary.custom": "사용자 지정(스레드 {count}개, {mask})",
-  "affinity.summary.skipped": "고정 생략(vCPU {vcpus}개 ≥ P 코어 스레드 {pthreads}개)",
+  "affinity.applied.pcores": {
+    "message": "[CPU] QEMU(PID {pid})를 P 코어에 할당했습니다(논리 CPU {count}개, 마스크 {mask}{eco}).",
+    "$params": [
+      "pid",
+      "count",
+      "mask",
+      "eco"
+    ]
+  },
+  "affinity.applied.non_lpe": {
+    "message": "[CPU] QEMU(PID {pid})를 P+E 코어에 할당했습니다(논리 CPU {count}개, LP-E 제외, 마스크 {mask}{eco}).",
+    "$params": [
+      "pid",
+      "count",
+      "mask",
+      "eco"
+    ]
+  },
+  "affinity.applied.custom": {
+    "message": "[CPU] QEMU(PID {pid})를 지정한 코어에 할당했습니다(논리 CPU {count}개, 마스크 {mask}{eco}).",
+    "$params": [
+      "pid",
+      "count",
+      "mask",
+      "eco"
+    ]
+  },
+  "affinity.applied.all": {
+    "message": "[CPU] QEMU(PID {pid})가 모든 CPU를 사용하도록 설정했습니다(논리 CPU {count}개, 마스크 {mask}{eco}).",
+    "$params": [
+      "pid",
+      "count",
+      "mask",
+      "eco"
+    ]
+  },
+  "affinity.skipped": {
+    "message": "[CPU] vCPU {vcpus}개에 비해 P 코어 스레드 {pthreads}개의 여유가 부족해 자동 고정을 건너뛰었습니다. 모든 CPU를 사용합니다{eco}.",
+    "$params": [
+      "vcpus",
+      "pthreads",
+      "eco"
+    ]
+  },
+  "affinity.eco_only": {
+    "message": "[CPU] QEMU(PID {pid})의 Windows EcoQoS 전력 제한을 해제했습니다(모든 CPU 사용).",
+    "$params": [
+      "pid"
+    ]
+  },
+  "affinity.summary.pcores": {
+    "message": "P 코어(스레드 {count}개)",
+    "$params": [
+      "count"
+    ]
+  },
+  "affinity.summary.non_lpe": {
+    "message": "P+E(스레드 {count}개, LP-E 제외)",
+    "$params": [
+      "count"
+    ]
+  },
+  "affinity.summary.custom": {
+    "message": "사용자 지정(스레드 {count}개, {mask})",
+    "$params": [
+      "count",
+      "mask"
+    ]
+  },
+  "affinity.summary.skipped": {
+    "message": "고정 생략(vCPU {vcpus}개 ≥ P 코어 스레드 {pthreads}개)",
+    "$params": [
+      "vcpus",
+      "pthreads"
+    ]
+  },
   "affinity.summary.all": "모든 코어",
   "cli.usage.header": "reims-go - Windows용 포터블 reims-vgpu 실행기",
   "cli.usage.section_usage": "사용법",
@@ -410,49 +965,173 @@
   "cli.usage.cmd_inst_del": "  installer delete <name>    설치 프로그램 삭제(사용 중이거나 다운로드 중이면 삭제할 수 없음)",
   "cli.usage.cmd_plugin": "  plugin list|search|install|update|pack|link|enable|disable|remove|info|doctor|locale|run\n                             내장 확장, 언어 팩, 마켓, 패키지 및 보안 검사 관리",
   "cli.usage.cmd_version": "  version                    현재 버전 표시",
-  "cli.start.running_in_tray": "{name} 가상 머신을 시작하는 중입니다. Reims-Go가 알림 영역에서 실행 중입니다.",
-  "cli.start.handing_to_window": "실행 중인 Reims-Go에 {name} 시작을 요청하는 중입니다.",
-  "cli.start.spawning_tray": "{name} 시작을 위해 Reims-Go를 알림 영역에서 실행하는 중입니다.",
-  "cli.start.canceled": "시작 대기를 중단했습니다. Reims-Go는 {name} 시작을 계속 진행합니다.",
-  "cli.start.timeout": "{timeout} 동안 {name} 시작 결과를 받지 못했습니다. 앱의 로그를 확인하세요. 이전 버전의 앱이 실행 중이면 먼저 종료하세요.",
-  "cli.start.managed_ok": "{name} 가상 머신을 앱에서 관리하고 있습니다. macOS 부팅 후 Guest Tools가 설치되어 있으면 클립보드와 공유 폴더를 사용할 수 있습니다.",
+  "cli.start.running_in_tray": {
+    "message": "{name} 가상 머신을 시작하는 중입니다. Reims-Go가 알림 영역에서 실행 중입니다.",
+    "$params": [
+      "name"
+    ]
+  },
+  "cli.start.handing_to_window": {
+    "message": "실행 중인 Reims-Go에 {name} 시작을 요청하는 중입니다.",
+    "$params": [
+      "name"
+    ]
+  },
+  "cli.start.spawning_tray": {
+    "message": "{name} 시작을 위해 Reims-Go를 알림 영역에서 실행하는 중입니다.",
+    "$params": [
+      "name"
+    ]
+  },
+  "cli.start.canceled": {
+    "message": "시작 대기를 중단했습니다. Reims-Go는 {name} 시작을 계속 진행합니다.",
+    "$params": [
+      "name"
+    ]
+  },
+  "cli.start.timeout": {
+    "message": "{timeout} 동안 {name} 시작 결과를 받지 못했습니다. 앱의 로그를 확인하세요. 이전 버전의 앱이 실행 중이면 먼저 종료하세요.",
+    "$params": [
+      "name",
+      "timeout"
+    ]
+  },
+  "cli.start.managed_ok": {
+    "message": "{name} 가상 머신을 앱에서 관리하고 있습니다. macOS 부팅 후 Guest Tools가 설치되어 있으면 클립보드와 공유 폴더를 사용할 수 있습니다.",
+    "$params": [
+      "name"
+    ]
+  },
   "err.clone.missing_name": "복제할 가상 머신의 이름을 입력하세요.",
   "err.clone.same_name": "원본과 다른 이름을 입력하세요.",
-  "err.clone.source_running": "CoW로 복제하려면 먼저 “{name}”을 종료해 원본 디스크의 쓰기가 끝나도록 하세요.",
-  "err.clone.in_recovery": "CoW로 복제하려면 먼저 “{name}”의 복구 모드를 종료하세요.",
-  "err.clone.no_disk": "원본 가상 머신 “{name}”에 디스크 경로가 설정되어 있지 않습니다.",
-  "err.clone.disk_missing": "원본 디스크 파일을 찾을 수 없습니다: {path}",
-  "err.clone.overlay_exists": "CoW 오버레이 파일이 이미 있습니다: {path}",
-  "err.clone.backing_in_use": "“{clone}”이(가) 이 디스크에 의존하고 있으므로 계속하기 전에 먼저 삭제하세요",
+  "err.clone.source_running": {
+    "message": "CoW로 복제하려면 먼저 “{name}”을 종료해 원본 디스크의 쓰기가 끝나도록 하세요.",
+    "$params": [
+      "name"
+    ]
+  },
+  "err.clone.in_recovery": {
+    "message": "CoW로 복제하려면 먼저 “{name}”의 복구 모드를 종료하세요.",
+    "$params": [
+      "name"
+    ]
+  },
+  "err.clone.no_disk": {
+    "message": "원본 가상 머신 “{name}”에 디스크 경로가 설정되어 있지 않습니다.",
+    "$params": [
+      "name"
+    ]
+  },
+  "err.clone.disk_missing": {
+    "message": "원본 디스크 파일을 찾을 수 없습니다: {path}",
+    "$params": [
+      "path"
+    ]
+  },
+  "err.clone.overlay_exists": {
+    "message": "CoW 오버레이 파일이 이미 있습니다: {path}",
+    "$params": [
+      "path"
+    ]
+  },
+  "err.clone.backing_in_use": {
+    "message": "“{clone}”이(가) 이 디스크에 의존하고 있으므로 계속하기 전에 먼저 삭제하세요",
+    "$params": [
+      "clone"
+    ]
+  },
   "err.clone.disk_busy": "이 디스크에서 진행 중인 작업이 끝난 뒤 다시 시도하세요",
   "err.clone.registry_busy": "다른 가상 머신 작업이 끝난 뒤 다시 시도하세요",
-  "err.clone.disk_running": "사용 중인 디스크를 복제하기 전에 “{name}”을(를) 먼저 종료하세요",
-  "err.snapshot.vm_running": "복원 지점을 만들거나 복원·삭제하려면 먼저 “{name}”을 종료하세요.",
+  "err.clone.disk_running": {
+    "message": "사용 중인 디스크를 복제하기 전에 “{name}”을(를) 먼저 종료하세요",
+    "$params": [
+      "name"
+    ]
+  },
+  "err.snapshot.vm_running": {
+    "message": "복원 지점을 만들거나 복원·삭제하려면 먼저 “{name}”을 종료하세요.",
+    "$params": [
+      "name"
+    ]
+  },
   "err.snapshot.name_empty": "복원 지점 이름을 입력하세요.",
   "err.snapshot.name_too_long": "복원 지점 이름은 64자 이내로 입력하세요.",
   "err.snapshot.name_invalid": "복원 지점 이름에 지원하지 않는 문자나 따옴표가 있습니다.",
   "err.snapshot.qcow2_only": ".qcow2 디스크만 복원 지점을 지원합니다.",
-  "err.snapshot.qemu_img_failed": "복원 지점 작업을 완료하지 못했습니다({snap}).",
+  "err.snapshot.qemu_img_failed": {
+    "message": "복원 지점 작업을 완료하지 못했습니다({snap}).",
+    "$params": [
+      "snap"
+    ]
+  },
   "err.plugin.safe_mode": "안전 모드에서는 타사 플러그인을 변경할 수 없습니다.",
-  "err.plugin.system_locked": "핵심 구성 요소 “{id}”는 끄거나 제거할 수 없습니다.",
-  "err.plugin.in_use": "플러그인 “{id}”가 사용 중입니다. 끄거나 제거할 수 없습니다. 사유: {reason}",
-  "err.plugin.high_risk_unapproved": "플러그인 “{id}”에서 위험도가 높은 권한을 요청합니다. 사용하려면 먼저 권한을 확인하세요.",
+  "err.plugin.system_locked": {
+    "message": "핵심 구성 요소 “{id}”는 끄거나 제거할 수 없습니다.",
+    "$params": [
+      "id"
+    ]
+  },
+  "err.plugin.in_use": {
+    "message": "플러그인 “{id}”가 사용 중입니다. 끄거나 제거할 수 없습니다. 사유: {reason}",
+    "$params": [
+      "id",
+      "reason"
+    ]
+  },
+  "err.plugin.high_risk_unapproved": {
+    "message": "플러그인 “{id}”에서 위험도가 높은 권한을 요청합니다. 사용하려면 먼저 권한을 확인하세요.",
+    "$params": [
+      "id"
+    ]
+  },
   "err.affinity.empty_mask": "논리 프로세서를 하나 이상 선택하세요.",
   "core.preflight.whpx_irqchip_advice": "호스트가 중첩 가상화 속성을 지원하지 않고 런타임에 nested-virt-nonfatal 기능이 없어 kernel-irqchip=off를 자동 적용합니다.",
-  "core.start.warn.offline_helper_skipped": "오프라인 설치 도우미 디스크 연결을 건너뛰었습니다: {err}",
-  "core.start.warn.opencore_picker_failed": "OpenCore 부팅 선택 화면을 업데이트하지 못했습니다: {err}",
-  "core.start.warn.opencore_lang_failed": "OpenCore에 macOS 언어 설정을 적용하지 못했습니다: {err}",
-  "core.start.warn.whpx_irqchip_applied": "호스트가 중첩 가상화 속성을 거부해 kernel-irqchip=off를 자동 적용했습니다.",
   "validate.invalid_guest_lang": "게스트 언어 코드의 형식을 확인하세요(예: zh-Hans:0 또는 en-US:0).",
   "validate.vm_suspended": "설정을 바꾸려면 먼저 가상 머신을 다시 시작하거나 저장된 상태를 삭제하세요.",
   "err.suspend.unsupported_runtime": "활성 포터블 런타임이 일시 중단과 다시 시작을 지원하지 않습니다. 해당 기능이 포함된 런타임으로 업데이트하세요.",
-  "err.suspend.busy": "“{name}”의 상태를 전환하는 중입니다. 잠시 후 다시 시도하세요.",
-  "err.suspend.not_running": "“{name}”이 실행 중이 아니므로 일시 중단할 수 없습니다.",
-  "err.suspend.disk_space": "일시 중단 파일을 저장할 공간이 부족합니다. 약 {need}GB가 필요하며 현재 {avail}GB를 사용할 수 있습니다.",
-  "err.suspend.not_found": "“{name}”의 정상적인 일시 중단 상태를 찾을 수 없습니다.",
-  "err.suspend.incompatible": "가상 하드웨어 또는 런타임이 일시 중단 당시와 다릅니다({diffs}). 이전 구성과 런타임을 복원하거나 저장된 상태를 삭제하세요.",
-  "err.suspend.discard_running": "“{name}”이 실행 중이므로 저장된 상태를 삭제할 수 없습니다.",
-  "err.suspend.action_blocked": "“{name}”이 일시 중단돼 있습니다. 다시 시작한 뒤 시스템을 종료하거나 저장된 상태를 삭제하고 이 작업을 하세요.",
+  "err.suspend.busy": {
+    "message": "“{name}”의 상태를 전환하는 중입니다. 잠시 후 다시 시도하세요.",
+    "$params": [
+      "name"
+    ]
+  },
+  "err.suspend.not_running": {
+    "message": "“{name}”이 실행 중이 아니므로 일시 중단할 수 없습니다.",
+    "$params": [
+      "name"
+    ]
+  },
+  "err.suspend.disk_space": {
+    "message": "일시 중단 파일을 저장할 공간이 부족합니다. 약 {need}GB가 필요하며 현재 {avail}GB를 사용할 수 있습니다.",
+    "$params": [
+      "need",
+      "avail"
+    ]
+  },
+  "err.suspend.not_found": {
+    "message": "“{name}”의 정상적인 일시 중단 상태를 찾을 수 없습니다.",
+    "$params": [
+      "name"
+    ]
+  },
+  "err.suspend.incompatible": {
+    "message": "가상 하드웨어 또는 런타임이 일시 중단 당시와 다릅니다({diffs}). 이전 구성과 런타임을 복원하거나 저장된 상태를 삭제하세요.",
+    "$params": [
+      "diffs"
+    ]
+  },
+  "err.suspend.discard_running": {
+    "message": "“{name}”이 실행 중이므로 저장된 상태를 삭제할 수 없습니다.",
+    "$params": [
+      "name"
+    ]
+  },
+  "err.suspend.action_blocked": {
+    "message": "“{name}”이 일시 중단돼 있습니다. 다시 시작한 뒤 시스템을 종료하거나 저장된 상태를 삭제하고 이 작업을 하세요.",
+    "$params": [
+      "name"
+    ]
+  },
   "err.dataroot.busy_vms": "데이터 폴더를 변경하려면 실행 중인 가상 머신을 모두 종료하세요.",
   "err.quit.stop_failed": "“{name}”을 종료할 수 없어 앱 종료를 취소했습니다.",
   "err.quit.timeout": "“{name}”의 종료 대기 시간이 초과되어 앱 종료를 취소했습니다.",
@@ -465,5 +1144,11 @@
   "err.dataroot.damaged": "{dir}의 데이터 버전 기록이 손상됐습니다. 읽기 전용으로 열었으며 변경하지 않았습니다. 이 버전 또는 이전 버전의 폴더라면 앱에서 기록을 복구할 수 있습니다.",
   "err.dataroot.locked": "다른 Reims-Go 프로세스가 {dir} 데이터 폴더를 업데이트하는 중입니다. 끝난 뒤 다시 시도하세요.",
   "err.dataroot.migration_failed": "데이터 폴더 {dir}을 업데이트하지 못해 이후 쓰기 작업을 중단했습니다. 다시 시도하거나 다른 폴더를 선택하세요.",
-  "err.dataroot.needs_setup": "먼저 초기 설정에서 데이터 폴더를 선택하세요."
+  "err.dataroot.needs_setup": "먼저 초기 설정에서 데이터 폴더를 선택하세요.",
+  "doctor.whpx.hypervisor_off": "부팅 시 꺼짐 (BIOS 가상화는 켜져 있습니다. 하이퍼바이저 시작을 켠 뒤 Windows를 다시 시작하세요.)",
+  "err.whpx_hypervisor_off": "Windows 하이퍼바이저 시작이 꺼져 있습니다. VMware 단독 실행에 주로 쓰이는 설정입니다. 가상 머신을 시작하려면 설정 또는 엔진 화면에서 하이퍼바이저 시작을 켠 뒤 Windows를 다시 시작하세요.",
+  "err.hypervisor.busy_vms": "호스트 가상화 부팅 설정을 변경하려면 실행 중이거나 상태가 바뀌는 중인 가상 머신을 모두 종료하세요.",
+  "err.hypervisor.busy_tasks": "호스트 가상화 부팅 설정을 변경하려면 진행 중인 가상 머신 생성 작업이 끝날 때까지 기다리거나 작업을 취소하세요.",
+  "err.hypervisor.set_failed": "Windows 하이퍼바이저 부팅 설정을 변경할 수 없습니다.",
+  "err.hypervisor.unsupported": "하이퍼바이저 부팅 설정은 Windows에서만 변경할 수 있습니다."
 }

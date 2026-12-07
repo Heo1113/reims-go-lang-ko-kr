@@ -1,14 +1,50 @@
 {
-  "macos.recovery": "복구",
-  "macos.utilitiesTerminal": "유틸리티 › 터미널",
-  "macos.appsUtilitiesTerminal": "응용 프로그램 › 유틸리티 › 터미널",
-  "macos.reinstallMacOS": "macOS 다시 설치",
-  "macos.diskUtility": "디스크 유틸리티",
-  "macos.showAllDevices": "보기 › 모든 기기 보기",
-  "macos.erase": "지우기",
-  "macos.volume": "볼륨",
-  "macos.guidPartitionMap": "GUID 파티션 맵",
-  "macos.setupAssistant": "설정 지원",
-  "macos.otherSignInSetUpLater": "기타 로그인 옵션 › 나중에 설정",
-  "macos.finder": "Finder"
+  "macos.recovery": {
+    "message": "복구",
+    "$comment": "Apple official term: macOS Recovery"
+  },
+  "macos.utilitiesTerminal": {
+    "message": "유틸리티 › 터미널",
+    "$comment": "Apple Recovery menu bar path"
+  },
+  "macos.appsUtilitiesTerminal": {
+    "message": "응용 프로그램 › 유틸리티 › 터미널",
+    "$comment": "macOS desktop Terminal path"
+  },
+  "macos.reinstallMacOS": {
+    "message": "macOS 다시 설치",
+    "$comment": "Apple Recovery utility item"
+  },
+  "macos.diskUtility": {
+    "message": "디스크 유틸리티",
+    "$comment": "Apple official app name"
+  },
+  "macos.showAllDevices": {
+    "message": "보기 › 모든 기기 보기",
+    "$comment": "Disk Utility View menu action"
+  },
+  "macos.erase": {
+    "message": "지우기",
+    "$comment": "Disk Utility toolbar button"
+  },
+  "macos.volume": {
+    "message": "볼륨",
+    "$comment": "Apple APFS Volume term"
+  },
+  "macos.guidPartitionMap": {
+    "message": "GUID 파티션 맵",
+    "$comment": "Disk Utility partition scheme"
+  },
+  "macos.setupAssistant": {
+    "message": "설정 지원",
+    "$comment": "macOS first-boot assistant"
+  },
+  "macos.otherSignInSetUpLater": {
+    "message": "기타 로그인 옵션 › 나중에 설정",
+    "$comment": "Apple Account skip path"
+  },
+  "macos.finder": {
+    "message": "Finder",
+    "$comment": "Apple Finder"
+  }
 }

@@ -1,21 +1,21 @@
 {
   "schema": 1,
   "id": "custom.lang.ko-kr",
-  "version": "0.2.12",
+  "version": "0.2.15",
   "name": {
-    "en-US": "Korean Language Pack (v0.2.12 Complete)",
-    "zh-CN": "韩语语言包 (v0.2.12 完整版)",
-    "ko-KR": "한국어 언어팩 (v0.2.12 완전판)"
+    "en-US": "Korean Language Pack (v0.2.15)",
+    "zh-CN": "韩语语言包 (v0.2.15)",
+    "ko-KR": "한국어 언어팩 (v0.2.15)"
   },
   "description": {
-    "en-US": "Complete 100% Korean localization for official Reims-Go v0.2.12, including all 8 built-in plugins, CLI, tray, and install guide",
-    "zh-CN": "适用于官方 Reims-Go v0.2.12 的 100% 完整韩语本地化，涵盖全部 8 个内置插件、命令行、托盘与安装引导",
-    "ko-KR": "공식 Reims-Go v0.2.12 전체 1,609개 키와 기본 제공 플러그인 8종, CLI, 시스템 트레이, 설치 안내를 100% 한국어로 제공합니다"
+    "en-US": "Korean translations for the Reims-Go v0.2.15 catalogs and built-in plugin metadata.",
+    "zh-CN": "适用于 Reims-Go v0.2.15 的韩语语言包，涵盖语言目录和内置插件元数据。",
+    "ko-KR": "Reims-Go v0.2.15의 기본 사전과 내장 플러그인 정보를 한국어로 표시합니다."
   },
   "publisher": "reims-ko-custom",
   "license": "Apache-2.0",
   "engines": {
-    "reims-go": ">=0.2.12",
+    "reims-go": ">=0.2.15",
     "pluginApi": "^1.0.0"
   },
   "contributes": {
@@ -37,20 +37,29 @@
           "builtin.bridge.clipboard": {
             "manifest": {
               "name": "클립보드 동기화",
-              "description": "Windows와 macOS 간에 복사한 텍스트와 스크린샷을 동기화합니다.",
+              "description": "Windows와 macOS 간에 복사한 텍스트, 스크린샷 및 파일을 동기화합니다.",
               "fields": {
                 "settings.title": "클립보드 동기화",
                 "setting.enabled.title": "클립보드 동기화 사용",
                 "setting.direction.title": "동기화 방향",
                 "setting.sync_images.title": "클립보드 이미지 동기화",
-                "setting.max_image_mb.title": "최대 이미지 크기 (MB)"
+                "setting.max_image_mb.title": "최대 이미지 크기 (MB)",
+                "setting.sync_files.title": "클립보드 파일 동기화",
+                "setting.max_file_mb.title": "파일 전송 한도 (MB)",
+                "setting.max_file_mb.description": "macOS에서 Windows로 붙여넣거나 공유 폴더를 마운트할 수 없을 때, 한 번에 붙여넣을 수 있는 파일의 총용량을 제한합니다.",
+                "vmCard.clipboard-sync.title": "클립보드 동기화",
+                "vmCard.clipboard-sync.value": "활성"
               }
             }
           },
           "builtin.bridge.guest-tools": {
             "manifest": {
               "name": "Guest Tools 전송",
-              "description": "호스트와 게스트를 연결해 폴더 공유와 잠자기 방지를 지원합니다."
+              "description": "호스트와 게스트를 연결해 폴더 공유와 잠자기 방지를 지원합니다.",
+              "fields": {
+                "vmCard.guest-tools-transport.title": "Guest Tools 연결",
+                "vmCard.guest-tools-transport.value": "준비됨"
+              }
             }
           },
           "builtin.computer-use": {
@@ -92,7 +101,11 @@
           "builtin.images.macos": {
             "manifest": {
               "name": "macOS 이미지",
-              "description": "Apple의 공식 macOS 이미지를 찾아 다운로드하고 관리합니다."
+              "description": "Apple의 공식 macOS 이미지를 찾아 다운로드하고 관리합니다.",
+              "fields": {
+                "imageSource.macos.title": "macOS",
+                "imageSource.macos.description": "Apple 공식 macOS 이미지"
+              }
             }
           },
           "builtin.input": {
@@ -105,6 +118,21 @@
             "manifest": {
               "name": "Npcap 네트워크 브리지",
               "description": "Npcap을 통해 가상 머신별 물리 어댑터 브리지 연결과 실행 중 업링크 전환을 제공합니다."
+            }
+          },
+          "builtin.macos.app-window": {
+            "manifest": {
+              "name": "macOS 앱 개별 창",
+              "description": "현재 사용 중인 macOS 앱을 Windows의 개별 창에서 보고 조작합니다.",
+              "fields": {
+                "menu.open.title": "앱을 개별 창에서 열기"
+              }
+            }
+          },
+          "builtin.core": {
+            "manifest": {
+              "name": "Reims-Go 코어",
+              "description": "호스트의 기본 테마와 공통 기능을 제공합니다. 항상 켜져 있습니다."
             }
           }
         }

@@ -1,30 +1,11 @@
-# Reims-Go v0.2.12 자체 L1 한국어 언어팩 (`custom.lang.ko-kr`)
+# Reims-Go v0.2.15 한국어 언어팩
 
-공식 `Reims-Go v0.2.12` 본체를 수정하지 않고 설치할 수 있는 자체 L1 한국어(`ko-KR`) 언어팩입니다.
+공식 Reims-Go v0.2.15용 자체 한국어 언어팩입니다. 기본 사전 7개의 메시지 1,718개, 내장 플러그인 9종과 시스템 코어의 이름·설명, 호스트가 언어팩에 허용하는 설정·메뉴·카드 문구를 담았습니다.
 
-- **플러그인 ID**: `custom.lang.ko-kr` (기존 마켓 `community.lang.ko-kr`와 충돌 없음)
-- **버전**: `0.2.12` (호환 조건: `reims-go >= 0.2.12`, `pluginApi ^1.0.0`)
-- **번역 범위**: 공식 `v0.2.12` 기본 사전 **1,609 / 1,609 (100.0%)** + 기본 제공 플러그인 **8종 전체** `pluginOverrides`
-- **보안 등급**: `L1` (순수 JSON 리소스, 실행 파일·네트워크·시스템 권한 없음)
+1. 공식 v0.2.15의 플러그인 화면에서 `custom.lang.ko-kr-0.2.15.zip`을 가져옵니다.
+2. `custom.lang.ko-kr` 버전 0.2.15를 활성화하고 설정에서 **한국어 (Korean)**를 선택합니다.
+3. 마켓 팩 `community.lang.ko-kr`도 설치했다면 한 팩만 활성화하세요. 두 팩이 같은 언어 태그를 사용합니다.
 
-## 설치 방법
+매니페스트의 최소 호스트 버전은 0.2.15이며 pluginApi 범위는 ^1.0.0입니다. 공식 Windows EXE에서의 설치·전환·갱신과 화면 표시는 실기 검증 대상입니다. 일부 플러그인 선택지와 진단 문구는 공식 호스트가 언어팩 대체 필드를 지원하지 않아 원문으로 표시될 수 있습니다.
 
-### 1. GUI에서 설치
-1. 공식 `Reims-Go v0.2.12` 실행 후 **플러그인 → 플러그인 가져오기** 클릭
-2. `custom.lang.ko-kr-0.2.12.zip` 선택 후 설치 및 활성화
-3. **설정 → 언어**에서 `한국어 (Korean)` 선택
-
-### 2. CLI에서 설치
-```powershell
-reims-go.exe plugin install .\custom.lang.ko-kr-0.2.12.zip
-reims-go.exe plugin enable custom.lang.ko-kr
-```
-
-> 기존 마켓 언어팩(`community.lang.ko-kr`)이 함께 설치돼 있다면 중복 로딩을 피하기 위해 한쪽만 활성화하세요.
-
-## 검증 및 재패키징
-```powershell
-reims-go.exe plugin locale check .\src
-reims-go.exe plugin doctor .\src
-reims-go.exe plugin pack .\src
-```
+자체 v0.2.13 배포 후보의 번역과 라이선스를 계승합니다. 배포 라이선스는 Apache-2.0입니다.
