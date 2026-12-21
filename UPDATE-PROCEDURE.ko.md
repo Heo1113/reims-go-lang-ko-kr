@@ -1,37 +1,28 @@
-# 향후 업데이트 및 병행 유지보수 절차 (`v0.2.12` → `v0.2.13+`)
+# 한국어 L1 언어팩 갱신 및 등록
 
-## 1. 자체 L1 한국어 언어팩 (`custom.lang.ko-kr`) 업데이트 절차
+## 안정판 준비
 
-공식 Reims-Go 새 안정 버전(예: `v0.2.13`)이 출시되면 본체 재빌드 없이 아래 절차만으로 100% 한국어를 유지합니다.
+1. [공식 릴리스](https://github.com/Nwflower/Reims-Go/releases/latest)의 일반 릴리스 태그와 커밋을 고정합니다. 개발 태그·알파·main은 변경점만 따로 기록합니다.
+2. 이전 공개 ZIP을 해시와 대조하고 태그의 `src/`와 일치하는지 확인합니다. 번역 기준은 `src/locales`입니다. 루트의 과거 ZIP과 `diff/`를 현재 소스로 사용하지 마세요.
+3. 동일 도메인과 키를 기준으로 영어·중국어 두 카탈로그를 비교합니다. 원문 변경, 도메인 이동, 추가·삭제, 메뉴 이름이 바뀐 안내를 검토합니다. 구조와 주석은 대상 태그에 맞춰 유지합니다.
+4. 내장 매니페스트와 호스트의 `manager_locale_overrides.go`를 대조합니다. 새 ID는 계속 `heo1113.lang.ko-kr`로 유지합니다. `src/plugin.json`의 버전과 최소 호스트를 정하고 API 요구 범위와 등록 내역을 확인합니다.
 
-1. **신규 공식 바이너리 무결성 확인**: 공식 `SHA256SUMS.txt`로 새 `reims-go-vX.Y.Z-windows-amd64.exe` 검증.
-2. **현재 팩 호환성 · 누락 키 즉시 진단**:
-   ```powershell
-   .\reims-go-vX.Y.Z-windows-amd64.exe plugin locale check .\src
-   .\reims-go-vX.Y.Z-windows-amd64.exe plugin doctor .\src
-   ```
-   - 출력에서 누락 키 수, `icu-params` 자리표시자 변경 경고, `locale-stale` 삭제 키 경고를 확인합니다.
-3. **신규 기준 템플릿 추출 및 차분 비교**:
-   ```powershell
-   .\reims-go-vX.Y.Z-windows-amd64.exe plugin locale init -out .\tpl-vX.Y.Z ko-KR
-   .\reims-go-vX.Y.Z-windows-amd64.exe plugin list
-   ```
-   - 신규 키 번역 추가, 변경된 영문 원문·ICU 자리표시자 동기화, 삭제된 구키 제거.
-   - `plugin list`에 신규 내장 플러그인이 추가됐으면 `plugin info <id>`로 메타데이터와 `settings.properties`를 확인해 `plugin.json`의 `pluginOverrides`에 추가.
-4. **버전 갱신 및 게이트 검증**:
-   - `src/plugin.json`의 `"version"`을 `"X.Y.Z"`로 갱신하고 `engines.pluginApi` 호환성 확인.
-   - `plugin locale check .\src` 결과 **100.0% · 경고 0건** 확인.
-5. **재패키징 · 체크섬 생성 · 격리 실기 검증**:
-   ```powershell
-   .\reims-go-vX.Y.Z-windows-amd64.exe plugin pack -out .\custom.lang.ko-kr-X.Y.Z.zip .\src
-   ```
-   - 별도 격리 데이터 폴더에 기존 `v0.2.12` + `custom.lang.ko-kr@0.2.12`를 먼저 둔 상태에서 새 공식 `vX.Y.Z`로 **실제 버전 간 업그레이드** 시 언어팩 유지 및 신규 팩 덮어쓰기 설치(`plugin install`)를 실기 확인합니다.
-   - `SHA256SUMS.txt` 갱신.
+## 빌드
 
-## 2. 자체 한국어판 포크 (`ui-rc1` 계열) 병행 유지보수 절차
+Python 3.10 이상, 대상 태그의 공식 Reims-Go CLI와 같은 태그의 소스 트리가 필요합니다. 아래 예시는 이 저장소 루트에서 실행합니다. 출력 경로는 새로 지정합니다.
 
-- **오프라인 FirstRun 한국어, NTFS Junction 명시 거부, 하드링크 롤백, 공식 비검증 자동 업데이트 차단**이 필요한 배포선에 한해 병행 유지합니다.
-- 새 공식 버전으로 이식할 경우:
-  1. 위 1단계에서 완성한 L1 언어팩의 `locales/*.json` 및 내장 플러그인 번역을 그대로 포크에 재사용하여 번역 중복 작업을 제거합니다.
-  2. 본체 패치 영역(NTFS 삭제 보호, 공식 업데이트 차단, FirstRun `setup_locale` 저장, D-1/D-3/D-5 CSS·상태 수정)만 새 공식 태그에 재적용하고, `Windows-Audit-Kit` + `WINDOWS-RECHECK.ko.md`로 회귀 검증합니다.
-- **업스트림 기여(별도 승인 시)**: D-1/D-3/D-5 본체 UI 수정, `FirstRun` `setup_locale` 저장, `pluginOverrides`의 `x-enumLabels` 지원, NTFS Junction 거부는 업스트림 PR로 반영되면 향후 포크 유지 부담을 추가로 줄일 수 있습니다.
+```powershell
+python .\scripts\build.py --host ..\Reims-Go-v0.3.0 --cli ..\reims-go-v0.3.0-windows-amd64.exe --out ..\output-0.3.0
+```
+
+스크립트는 임시 프로필에서 공식 `plugin locale check`, `plugin doctor`, `plugin pack`을 호출하고 ZIP을 다시 검사합니다. 구조, 메시지, 서식, 내부 SHA-256 및 소스 바이트를 대조합니다. `verification.json`의 한글 없는 값과 너비 주의 목록은 직접 검토합니다. 빌드한 ZIP의 체크섬으로 루트 `SHA256SUMS.txt`를 갱신하세요. 호스트와 팩 버전을 다르게 정할 경우 스크립트의 최소 호스트 검사도 함께 검토합니다.
+
+별도 Windows 시험 계정에서 새 설치, 기존 ID 비활성화와 새 ID 활성화, 언어 저장, CLI·GUI 출력, 되돌리기를 확인합니다. 이전 팩과 새 팩을 동시에 켠 상태로 사용하지 않습니다.
+
+## 승인 후 공개 및 마켓 등록
+
+- 소스 반영과 태그 생성, 공개 릴리스, 마켓 PR을 각각 승인 범위에서 진행합니다. 새 태그는 `heo1113-v0.3.0` 형식입니다. 이전 태그, 릴리스 및 첨부 파일을 덮어쓰지 않습니다.
+- 일반 GitHub Release에 `heo1113.lang.ko-kr-0.3.0.zip` 및 `SHA256SUMS.txt`를 올립니다. 설치 ZIP은 하나만 올립니다. 소스는 GitHub의 태그 아카이브로 제공됩니다. 태그만 생성하면 마켓이 읽을 수 없습니다.
+- 게시된 ZIP을 다시 받아 검증한 뒤 [마켓 안내](https://github.com/reims-go/plugins#如何上架插件)에 따라 첫 등록 PR에서 `registry.json`에 한 항목만 추가합니다. kind는 `locale`, trust는 `community`, channel은 `stable`, repo는 `Heo1113/reims-go-lang-ko-kr`, tag_prefix는 `heo1113-v`입니다. 이름과 버전, 해시는 마켓이 추출합니다.
+- 마켓 저장소의 Node 22와 공식 호스트 main CLI로 `node scripts/build-index.mjs --check --reims-bin <CLI경로> --report pr-report.md`를 실행합니다. 승인 전 모의 릴리스로 얻은 보고서는 공개 ZIP 검증을 대신할 수 없습니다.
+- 병합 및 dist 반영 후 실제 검색과 설치를 확인합니다. 이후 같은 ID와 태그 접두사의 새 일반 릴리스는 마켓이 자동 추적합니다. 기존 베타·개발 버전이 안정 채널에 섞이지 않도록 릴리스 유형과 태그를 점검합니다.
